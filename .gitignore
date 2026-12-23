@@ -13,3 +13,5 @@ obj
 *.db-shm
 *.db-wal
 .session-notes/
+# PlatformIO's build folder (the bridge's firmware).
+.pio

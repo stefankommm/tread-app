@@ -1,12 +1,13 @@
 # Writing a treadmill driver
 
-Tread talks to treadmills through **drivers**. Three come with the app:
+Tread talks to treadmills through **drivers**. Four come with the app:
 
 | Driver id | For | Where |
 |---|---|---|
 | `urevo` | Urevo walking pads speaking Urevo's own protocol (Spacewalk E3S / CyberPad, URTM028) | `src/Tread.Drivers.Urevo` |
 | `ftms` | Any treadmill implementing the standard Bluetooth Fitness Machine Service properly | `src/Tread.Drivers.Ftms` |
 | `simulator` | A virtual pad for demos and development | `src/Tread.Drivers.Simulator` |
+| `bridge` | A treadmill reached through a [Tread Bridge](../bridge/README.md) on the network instead of the Mac's Bluetooth | `src/Tread.App/Bridge` |
 
 If your treadmill is not one of those, you can write a driver for it. While you work on it, build it into a `.dll` and
 drop it into the app's drivers folder; you need the .NET 10 SDK and nothing else. Once it works, [send it

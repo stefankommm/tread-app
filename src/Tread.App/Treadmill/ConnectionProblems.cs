@@ -16,6 +16,8 @@ internal static class ConnectionProblems
         BleUnavailableException unavailable => unavailable.Message,
         // The link itself: out of range, switched off, or another app holds the pad.
         BleException => NotFound,
+        // The bridge, not the treadmill: its message says what to look at.
+        Bridge.BridgeAwayException away => away.Message,
         TreadmillException treadmill => $"The treadmill connected but did not answer as expected: {treadmill.Message}",
         TimeoutException => NotFound,
         _ => $"Connecting failed: {e.Message}",

@@ -115,6 +115,14 @@ With a purchase date, the warranty (24 months unless saved otherwise) shows a re
 after 60 minutes of continuous belt time (Settings; pauses under 10 minutes do not break it, 0 turns it off) the
 state says a break is advised. All of it is information only: Tread never stops the belt.
 
+## Tread Bridge
+
+The treadmill can also be reached through a [Tread Bridge](../bridge/README.md): an ESP32 (M5Stack AtomS3 Lite) beside
+it that keeps the Bluetooth link and sends the readings to Tread over Wi-Fi. It keeps them in its flash while Tread
+cannot be reached, so a walk is recorded also when the Mac was off, and stored at the time it was walked. It connects
+to the same network port as the phone's steps (`--lan-ingest on`, port 5742), with the same token, and its treadmill
+shows in the Devices page under the driver "Tread Bridge".
+
 ## Hardware
 
 Seen on the real Urevo URTM028 (Spacewalk E3S, firmware V90.08.15), over more than an hour of use:

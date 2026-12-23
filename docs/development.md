@@ -14,6 +14,7 @@ page. How it records, merges and stores is in [how-it-works.md](how-it-works.md)
 | `src/Tread.Health` | Reading Apple Health exports and what phones send |
 | `src/Tread.App` | The app: the server, the API, and what ties the others together |
 | `web` | The page |
+| `bridge` | The Tread Bridge's firmware (PlatformIO) and [its README](../bridge/README.md) |
 | `samples`, `tests`, `tools` | A driver to copy, the tests, and checks run by hand |
 
 ## Run it
@@ -58,7 +59,8 @@ with scenarios such as `running`, `paused`, `disconnected`, `bluetooth-off`, `go
 [web/README.md](../web/README.md)).
 
 Other flags: `--start-hidden` (only the menu bar item, as at login), `--data-dir <folder>` (or `TREAD_DATA_DIR`),
-`--lan-ingest on|off` (let a phone on the same network send steps; takes effect at the next start),
+`--lan-ingest on|off` (let a phone on the same network send steps, and a Tread Bridge its readings; takes
+effect at the next start),
 `--Tread:Simulator=true` (offer the virtual pad without the demo history), `--Tread:Bluetooth=false`, `--no-sound`
 (for tests, below).
 

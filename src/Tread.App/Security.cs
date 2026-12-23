@@ -20,11 +20,13 @@ internal static class Security
             headers.ContentSecurityPolicy = "frame-ancestors 'none'";
             headers.XContentTypeOptions = "nosniff";
 
-            // From the network only the ingest routes, and only to send steps (they check their own token): the belt,
-            // the history and the page stay on this computer. Told by the port, which the sender cannot choose.
+            // From the network only the ingest routes, to send steps, and the one a Tread Bridge connects to, to send
+            // readings (they check their own token): the belt, the history and the page stay on this computer. Told
+            // by the port, which the sender cannot choose.
             if (listeners.IsLan(context))
             {
-                if (HttpMethods.IsPost(request.Method) && IngestApi.IsIngest(request.Path)) await next();
+                if ((HttpMethods.IsPost(request.Method) && IngestApi.IsIngest(request.Path))
+                    || (HttpMethods.IsGet(request.Method) && BridgeApi.IsBridge(request.Path))) await next();
                 else context.Response.StatusCode = StatusCodes.Status404NotFound;
                 return;
             }
@@ -46,9 +48,9 @@ internal static class Security
             }
 
             // Nor may another program or user of this computer: the API answers only with the access token, in a
-            // header the page sets itself. The ingest routes have a token of their own, for phones; today's totals
+            // header the page sets itself. The ingest routes and the bridge's have a token of their own; today's totals
             // for scripts need none (they only read, and only here: the network port refused them above).
-            if (request.Path.StartsWithSegments("/api") && !IngestApi.IsIngest(request.Path) && !IsOpenRead(request)
+            if (request.Path.StartsWithSegments("/api") && !IngestApi.IsIngest(request.Path) && !BridgeApi.IsBridge(request.Path) && !IsOpenRead(request)
                 && !(request.Headers[Access.HeaderName] is [{ } offered] && access.Accepts(offered)))
             {
                 await Refuse(context, StatusCodes.Status401Unauthorized, "The app does not accept this page: it was opened without its access link, or the app was started again since.");
