@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Runtime.Versioning;
 using System.Threading.Channels;
 using Tread.Bluetooth;
@@ -112,7 +113,9 @@ public sealed partial class CoreBluetoothCentralTests : IAsyncLifetime
     /// <summary>The call reaches the stand-in from the queue some time after the method under test was called.</summary>
     private async Task WaitForCall(System.Collections.Concurrent.ConcurrentQueue<string> calls, string expected)
     {
-        for (var i = 0; i < 100 && !calls.Contains(expected); i++) await _central.Post(() => { });
+        // By the clock, not by a number of turns: on a busy machine the queue can turn a hundred times before the method
+        // under test has begun.
+        for (var clock = Stopwatch.StartNew(); !calls.Contains(expected) && clock.Elapsed < Patience; await Task.Delay(1)) await _central.Post(() => { });
         Assert.Contains(expected, calls);
     }
 
