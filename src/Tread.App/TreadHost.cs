@@ -3,6 +3,7 @@ using System.Runtime.Versioning;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.Extensions.FileProviders;
 using Tread.App.Api;
+using Tread.App.Bridge;
 using Tread.App.Desktop;
 using Tread.App.Devices;
 using Tread.App.Live;
@@ -57,6 +58,8 @@ internal static class TreadHost
 
         services.AddSingleton<ITreadmillDriver, UrevoDriver>();
         services.AddSingleton<ITreadmillDriver, FtmsDriver>();
+        services.AddSingleton<BridgeHub>();
+        services.AddSingleton<ITreadmillDriver, BridgeDriver>();
         if (startup.Demo || options.Simulator) services.AddSingleton<ITreadmillDriver, SimulatorDriver>(_ => new SimulatorDriver());
         if (options.Bluetooth && OperatingSystem.IsMacOS()) AddCoreBluetooth(services);
 
@@ -92,6 +95,8 @@ internal static class TreadHost
         configure?.Invoke(services);
 
         var app = builder.Build();
+        // A bridge that has a treadmill to offer is connected to at once, not at the next look.
+        app.Services.GetRequiredService<BridgeHub>().Offered += () => app.Services.GetRequiredService<TreadmillService>().Wake();
         app.UseTread(PageFiles());
         return app;
     }
@@ -119,7 +124,7 @@ internal static class TreadHost
         if (listeners.Lan is { } network)
         {
             app.Urls.Add(network.ToString().TrimEnd('/'));
-            log.LogWarning("Receiving steps from the local network on {Address}: anyone on this network with the ingest token can send steps.", network);
+            log.LogWarning("Receiving steps and bridges' readings from the local network on {Address}: anyone on this network with the ingest token can send them.", network);
         }
         var access = services.GetRequiredService<Access>();
         // Only once the address is this app's: a start that loses it must not replace the running app's token.
@@ -164,6 +169,8 @@ internal static class TreadHost
             }));
         });
         app.UseTreadSecurity();
+        // For the bridges; a quiet link is pinged, so one that died is noticed.
+        app.UseWebSockets(new WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(15) });
         // --no-sound (tests): the page muted before its own scripts run.
         app.UseSilentPage(page, NoPage);
 
@@ -196,6 +203,7 @@ internal static class TreadHost
         api.MapTrotApi();
         app.MapTodayApi();
         app.MapIngestApi();
+        app.MapBridgeApi();
         app.MapFallback("/api/{**path}", () => Http.NotFound("There is no such route."));
     }
 

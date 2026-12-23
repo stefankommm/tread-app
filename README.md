@@ -39,7 +39,8 @@ belt from your desk, have every walk recorded, and see your steps add up. No pho
 - **Share a treadmill.** A walking pad talks to one app at a time: close its phone app first. Tread uses one treadmill at a
   time.
 - **Record while it is closed.** The Mac has to be awake, in range and running Tread. If you were still in the same walk
-  when it connects, it catches up from the treadmill's counters.
+  when it connects, it catches up from the treadmill's counters. A [Tread Bridge](bridge/README.md), a small Wi-Fi device
+  you build and place beside the treadmill, records without the Mac.
 - **Write to Apple Health, or sync anywhere.** Your walks stay in a database on your Mac.
 - **Coach you.** No training plans, programmes or heart rate zones. It is not a medical device, and its energy figures are
   estimates.
@@ -84,7 +85,7 @@ If you would rather not trust a download, [build it yourself](docs/development.m
 
 Everything is in `~/Library/Application Support/Tread`, readable by you alone. Tread sends nothing to anyone. Its page comes
 from a small web server inside the app that answers only on your own Mac, and only with a token. One more port opens if you
-turn on receiving steps from your phone; it accepts only those. More in
+turn on receiving steps from your phone; it accepts only those, and the readings of a Tread Bridge. More in
 [docs/how-it-works.md](docs/how-it-works.md#where-the-data-lives) and [SECURITY.md](SECURITY.md).
 
 To uninstall, quit Tread and delete the app and that folder.

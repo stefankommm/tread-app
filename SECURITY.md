@@ -15,7 +15,7 @@ Please do not open a public issue for a security problem. Report it privately th
   the access token (new at every start). One route needs none: `GET /api/v1/today`, today's totals, which any program on the
   Mac can read.
 - **Receiving steps from the network** is off until you switch it on. It then listens on port 5742 on every interface, over
-  plain HTTP, and accepts only step data with its own token. Use it on a network you trust.
+  plain HTTP, and accepts only step data, and a Tread Bridge's connection, with its own token. Use it on a network you trust.
 - **Drivers** in the drivers folder are programs: they run as you, with Tread's Bluetooth permission. That a driver you
   installed can do such things is not a vulnerability; that something else can put one there would be.
 - **Your data** is in `~/Library/Application Support/Tread`, not encrypted, readable by your user account.
