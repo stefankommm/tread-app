@@ -12,7 +12,9 @@ sample=$(ls samples/Tread.Drivers.Sample/bin/*/net10.0/Tread.Drivers.Sample.dll 
 data=$(mktemp -d)
 url=http://127.0.0.1:5799
 pid=
-trap '[ -z "$pid" ] || kill "$pid" 2>/dev/null || true; rm -rf "$data"' EXIT
+# Gone, not only told to go: until then it holds the disk image it may have been started from, and writes to the folder.
+stop() { [ -z "$pid" ] || { kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; }; rm -rf "$data"; }
+trap stop EXIT
 mkdir "$data/drivers"
 cp "$sample" "$data/drivers/"
 
