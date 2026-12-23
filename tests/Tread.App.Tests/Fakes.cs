@@ -20,6 +20,9 @@ internal sealed class FakeBluetooth : IBleCentral
     public void SetState(BleAdapterState state)
     {
         State = state;
+        // As the real radio: a scan under way ends when Bluetooth is switched off, whenever it began.
+        if (state != BleAdapterState.PoweredOn)
+            lock (scans) foreach (var scan in scans) scan.Writer.TryComplete(new BleUnavailableException(state));
         StateChanged?.Invoke(state);
     }
 
