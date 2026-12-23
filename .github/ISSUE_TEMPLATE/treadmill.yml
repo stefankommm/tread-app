@@ -1,0 +1,51 @@
+name: Support for a treadmill
+description: Your treadmill is not found, or does not work, and you would like a driver for it.
+labels: [treadmill]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nobody can write a driver for a treadmill they cannot listen to, so what you capture here matters most. A free
+        Bluetooth scanner such as nRF Connect or LightBlue on a phone shows all of it. Close Tread and the treadmill's own
+        app first: it talks to one at a time.
+        [How to capture a protocol](https://github.com/stefankommm/tread-app/blob/main/docs/writing-a-driver.md#capturing-your-treadmills-protocol)
+  - type: input
+    id: model
+    attributes:
+      label: Maker and model
+      placeholder: Acme WalkPad X100
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: The maker's phone app, if there is one
+  - type: textarea
+    id: advertisement
+    attributes:
+      label: What it advertises
+      description: The Bluetooth name, the service UUIDs and the manufacturer data.
+    validations:
+      required: true
+  - type: textarea
+    id: gatt
+    attributes:
+      label: Its services and characteristics
+      description: Every service, with its characteristics and their properties (read, write, notify). Leave out the serial number (2A25).
+  - type: textarea
+    id: capture
+    attributes:
+      label: Notifications while you use it
+      description: |
+        The values in hex, with the time and what you did ("started with the remote", "speed 3.0 on the display").
+      render: text
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - I want to write the driver
+        - I can test a driver on my treadmill
+        - I can only report it
+    validations:
+      required: true

@@ -1,0 +1,135 @@
+{
+ "notes": {"D4":293.66,"A4":440.0,"B4":493.88,"D5":587.33,"E5":659.26,"Fs5":739.99,"A5":880.0,"B5":987.77,"D6":1174.66,"E6":1318.51,"Fs6":1479.98,"A6":1760.0,"D7":2349.32},
+ "SPEED_LADDER": [440.0,493.88,587.33,659.26,739.99,880.0,987.77,1174.66,1318.51,1479.98,1760.0],
+ "VIEW_NOTES": [739.99,880.0,987.77,1174.66,1318.51],
+ "sounds": {
+  "tick": { "tier":"touch","essential":false,"level":7.5,"feel":"a fingertip on a wooden ruler: there, and gone",
+   "voices": [
+    {"wave":"sine","f":1174.66,"at":0,"gain":-28,"attack":2,"hold":0,"decay":45,"partials":[{"k":2,"gain":-14,"decay":0.4}],"contact":{"gain":-16,"bp":3000,"q":1.2,"decay":4}}
+   ] },
+  "tick.lit": { "tier":"touch","essential":false,"level":7.5,"feel":"the same tick, with a glint: this day met its goal",
+   "voices": [
+    {"wave":"sine","f":1174.66,"at":0,"gain":-28,"attack":2,"hold":0,"decay":45,"partials":[{"k":2,"gain":-14,"decay":0.4}],"contact":{"gain":-16,"bp":3000,"q":1.2,"decay":4}},
+    {"wave":"sine","f":1760,"at":6,"gain":-35,"attack":3,"hold":0,"decay":90}
+   ] },
+  "turn.next": { "tier":"touch","essential":false,"level":7,"feel":"a page lifted and laid down to the right",
+   "voices": [
+    {"wave":"noise","at":0,"gain":-34,"attack":18,"hold":0,"decay":70,"filter":{"type":"bandpass","f":1200,"fTo":2400,"q":0.9},"pan":-0.25,"panTo":0.25},
+    {"wave":"sine","f":880,"at":12,"gain":-27,"attack":2,"hold":0,"decay":80,"partials":[{"k":2,"gain":-14,"decay":0.4}]},
+    {"wave":"sine","f":1174.66,"at":50,"gain":-27,"attack":2,"hold":0,"decay":110,"partials":[{"k":2,"gain":-14,"decay":0.4}],"contact":{"gain":-18,"bp":3000,"q":1.2,"decay":4}}
+   ] },
+  "turn.prev": { "tier":"touch","essential":false,"level":7,"feel":"a page lifted and laid down to the left",
+   "voices": [
+    {"wave":"noise","at":0,"gain":-34,"attack":18,"hold":0,"decay":70,"filter":{"type":"bandpass","f":2400,"fTo":1200,"q":0.9},"pan":0.25,"panTo":-0.25},
+    {"wave":"sine","f":1174.66,"at":12,"gain":-27,"attack":2,"hold":0,"decay":80,"partials":[{"k":2,"gain":-14,"decay":0.4}]},
+    {"wave":"sine","f":880,"at":50,"gain":-27,"attack":2,"hold":0,"decay":110,"partials":[{"k":2,"gain":-14,"decay":0.4}],"contact":{"gain":-18,"bp":3000,"q":1.2,"decay":4}}
+   ] },
+  "zoom.in": { "tier":"touch","essential":false,"level":7,"feel":"leaning in: the view tightens (Week)",
+   "voices": [
+    {"wave":"noise","at":0,"gain":-35,"attack":14,"hold":0,"decay":60,"filter":{"type":"bandpass","f":1500,"fTo":3000,"q":1.4}},
+    {"wave":"sine","f":880,"at":8,"gain":-27,"attack":2,"hold":0,"decay":70,"partials":[{"k":2,"gain":-14,"decay":0.4}]},
+    {"wave":"sine","f":1318.51,"at":36,"gain":-27,"attack":2,"hold":0,"decay":120,"partials":[{"k":2,"gain":-14,"decay":0.4}],"contact":{"gain":-18,"bp":3200,"q":1.2,"decay":4}}
+   ] },
+  "zoom.out": { "tier":"touch","essential":false,"level":7,"feel":"leaning back: the view opens (Month)",
+   "voices": [
+    {"wave":"noise","at":0,"gain":-35,"attack":14,"hold":0,"decay":60,"filter":{"type":"bandpass","f":3000,"fTo":1500,"q":1.4}},
+    {"wave":"sine","f":1318.51,"at":8,"gain":-27,"attack":2,"hold":0,"decay":70,"partials":[{"k":2,"gain":-14,"decay":0.4}]},
+    {"wave":"sine","f":880,"at":36,"gain":-27,"attack":2,"hold":0,"decay":120,"partials":[{"k":2,"gain":-14,"decay":0.4}],"contact":{"gain":-18,"bp":2600,"q":1.2,"decay":4}}
+   ] },
+  "home": { "tier":"touch","essential":false,"level":6,"feel":"back to today: two octaves of the home note, struck together",
+   "voices": [
+    {"wave":"noise","at":0,"gain":-36,"attack":12,"hold":0,"decay":50,"filter":{"type":"bandpass","f":2000,"q":1}},
+    {"wave":"sine","f":587.33,"at":10,"gain":-28,"attack":3,"hold":0,"decay":160,"partials":[{"k":2,"gain":-10,"decay":0.4}]},
+    {"wave":"sine","f":1174.66,"at":10,"gain":-29,"attack":2,"hold":0,"decay":120,"contact":{"gain":-18,"bp":3000,"q":1.2,"decay":4}}
+   ] },
+  "view": { "tier":"touch","essential":false,"level":9,"feel":"a place on a scale: each view has its own note (1-5 rise)","param":"sine voice f = VIEW_NOTES[n-1] for view n (1 Today .. 5 Settings); pan of the sine voice -0.15 when n < previous view, +0.15 when n > previous",
+   "voices": [
+    {"wave":"noise","at":0,"gain":-36,"attack":14,"hold":0,"decay":55,"filter":{"type":"bandpass","f":1800,"q":1}},
+    {"wave":"sine","f":987.77,"at":10,"gain":-27,"attack":2,"hold":0,"decay":120,"partials":[{"k":2,"gain":-14,"decay":0.4}],"contact":{"gain":-18,"bp":3000,"q":1.2,"decay":4}}
+   ] },
+  "toggle.on": { "tier":"touch","essential":false,"level":7.5,"feel":"a small latch closing upward: yes, on, open",
+   "voices": [
+    {"wave":"sine","f":880,"at":0,"gain":-27,"attack":2,"hold":0,"decay":50,"partials":[{"k":2,"gain":-14,"decay":0.4}],"contact":{"gain":-16,"bp":2800,"q":1.2,"decay":4}},
+    {"wave":"sine","f":1318.51,"at":28,"gain":-26,"attack":2,"hold":0,"decay":80,"partials":[{"k":2,"gain":-16,"decay":0.4}]}
+   ] },
+  "toggle.off": { "tier":"touch","essential":false,"level":9,"feel":"the latch let go, downward and a little duller: off, closed",
+   "voices": [
+    {"wave":"sine","f":1318.51,"at":0,"gain":-28,"attack":2,"hold":0,"decay":45,"contact":{"gain":-18,"bp":2400,"q":1.2,"decay":4}},
+    {"wave":"sine","f":880,"at":28,"gain":-29,"attack":2,"hold":0,"decay":75,"partials":[{"k":2,"gain":-18,"decay":0.4}]}
+   ] },
+  "speed": { "tier":"touch","essential":false,"level":7.5,"feel":"the belt's pitch: higher is faster, a soft pull from the old speed","param":"f = SPEED_LADDER[degree]; degree = clamp(round(10*(kmh-min)/(max-min)),0,10); glideFrom = f*2^(-1/12) when faster, f*2^(+1/12) when slower, = f when unchanged; whole unit adds the detent voice",
+   "voices": [
+    {"wave":"sine","f":1174.66,"glideFrom":1108.73,"glide":25,"at":0,"gain":-24,"attack":3,"hold":0,"decay":130,"partials":[{"k":2,"gain":-13,"decay":0.35}],"contact":{"gain":-18,"bp":2600,"q":1.2,"decay":4}}
+   ],
+   "detent": {"wave":"sine","k":2,"at":4,"gain":-36,"attack":3,"hold":0,"decay":110} },
+  "bump": { "tier":"touch","essential":false,"level":11,"feel":"one muffled knock: nothing further that way",
+   "voices": [
+    {"wave":"triangle","f":293.66,"at":0,"gain":-30,"attack":2,"hold":0,"decay":70,"partials":[{"k":2,"gain":-4,"decay":0.6}],"filter":{"type":"lowpass","f":1000,"q":-3.01},"contact":{"gain":-18,"bp":1400,"q":1,"decay":4}}
+   ] },
+  "done": { "tier":"answer","essential":false,"level":7,"feel":"one bright note with its fifth: noted",
+   "voices": [
+    {"wave":"sine","f":1174.66,"at":0,"gain":-24,"attack":2,"hold":0,"decay":200,"partials":[{"k":2,"gain":-16,"decay":0.35}],"contact":{"gain":-18,"bp":3000,"q":1.2,"decay":4}},
+    {"wave":"sine","f":1760,"at":30,"gain":-32,"attack":3,"hold":0,"decay":180}
+   ] },
+  "arm": { "tier":"answer","essential":true,"level":6,"feel":"an in-breath on the fifth: armed, the belt is about to move",
+   "voices": [
+    {"wave":"sine","f":880,"glideFrom":859.9,"glide":60,"at":0,"gain":-24,"attack":8,"hold":0,"decay":240,"partials":[{"k":2,"gain":-14,"decay":0.4}],"contact":{"gain":-24,"bp":2200,"q":1,"decay":4}}
+   ] },
+  "link.up": { "tier":"answer","essential":true,"level":5,"feel":"two notes meeting: the treadmill answered",
+   "voices": [
+    {"wave":"sine","f":587.33,"at":0,"gain":-24,"attack":3,"hold":0,"decay":140,"partials":[{"k":2,"gain":-10,"decay":0.4}],"contact":{"gain":-20,"bp":2400,"q":1,"decay":4}},
+    {"wave":"sine","f":880,"at":85,"gain":-23,"attack":3,"hold":0,"decay":200,"partials":[{"k":2,"gain":-12,"decay":0.4}]}
+   ] },
+  "link.down": { "tier":"answer","essential":false,"level":7.5,"feel":"the same two notes parting, quieter: you let it go",
+   "voices": [
+    {"wave":"sine","f":880,"at":0,"gain":-27,"attack":3,"hold":0,"decay":120,"filter":{"type":"lowpass","f":2000,"q":-3.01}},
+    {"wave":"sine","f":587.33,"at":85,"gain":-27,"attack":4,"hold":0,"decay":180,"partials":[{"k":2,"gain":-12,"decay":0.4}]}
+   ] },
+  "lost": { "tier":"answer","essential":true,"level":5,"feel":"a question left hanging: the link dropped by itself (falls to the second degree, unresolved)",
+   "voices": [
+    {"wave":"sine","f":987.77,"at":0,"gain":-23,"attack":4,"hold":0,"decay":160,"partials":[{"k":2,"gain":-14,"decay":0.35}],"contact":{"gain":-22,"bp":2200,"q":1,"decay":4}},
+    {"wave":"sine","f":659.26,"at":130,"gain":-22,"attack":5,"hold":20,"decay":300,"partials":[{"k":2,"gain":-12,"decay":0.35}],"filter":{"type":"lowpass","f":2200,"q":-3.01}}
+   ] },
+  "nope": { "tier":"answer","essential":true,"level":6.5,"feel":"two soft knocks on a wooden desk: that did not go through",
+   "voices": [
+    {"wave":"triangle","f":293.66,"at":0,"gain":-21,"attack":2,"hold":0,"decay":90,"partials":[{"k":2,"gain":-4,"decay":0.6}],"filter":{"type":"lowpass","f":1200,"q":-3.01},"contact":{"gain":-18,"bp":1400,"q":1,"decay":5}},
+    {"wave":"triangle","f":293.66,"at":85,"gain":-24,"attack":2,"hold":0,"decay":100,"partials":[{"k":2,"gain":-4,"decay":0.6}],"filter":{"type":"lowpass","f":1000,"q":-3.01},"contact":{"gain":-20,"bp":1400,"q":1,"decay":5}}
+   ] },
+  "count": { "tier":"belt","essential":true,"level":4.5,"feel":"a clear wooden 'tock' heard from the pad: three, two, one",
+   "voices": [
+    {"wave":"sine","f":587.33,"at":0,"gain":-17,"attack":3,"hold":10,"decay":170,"partials":[{"k":2,"gain":-6,"decay":0.5},{"k":3,"gain":-18,"decay":0.25}],"contact":{"gain":-20,"bp":2200,"q":1,"decay":5}}
+   ] },
+  "start": { "tier":"belt","essential":true,"level":2,"feel":"the belt rolls: four notes up the home chord, unhurried, landing open",
+   "voices": [
+    {"wave":"sine","f":587.33,"at":0,"gain":-19,"attack":3,"hold":0,"decay":240,"partials":[{"k":2,"gain":-10,"decay":0.4}],"contact":{"gain":-20,"bp":2200,"q":1,"decay":4}},
+    {"wave":"sine","f":739.99,"at":60,"gain":-20,"attack":3,"hold":0,"decay":240,"partials":[{"k":2,"gain":-12,"decay":0.4}]},
+    {"wave":"sine","f":880,"at":120,"gain":-20,"attack":3,"hold":0,"decay":260,"partials":[{"k":2,"gain":-12,"decay":0.4}]},
+    {"wave":"sine","f":1174.66,"at":180,"gain":-19,"attack":3,"hold":0,"decay":340,"partials":[{"k":2,"gain":-14,"decay":0.4}],"contact":{"gain":-20,"bp":3000,"q":1.2,"decay":4}}
+   ] },
+  "pause": { "tier":"belt","essential":true,"level":5.5,"feel":"a breath out: two notes settle, softer than the start",
+   "voices": [
+    {"wave":"sine","f":880,"at":0,"gain":-22,"attack":4,"hold":0,"decay":170,"partials":[{"k":2,"gain":-14,"decay":0.35}],"contact":{"gain":-22,"bp":2200,"q":1,"decay":4}},
+    {"wave":"sine","f":739.99,"at":75,"gain":-23,"attack":5,"hold":0,"decay":240,"partials":[{"k":2,"gain":-16,"decay":0.35}]}
+   ] },
+  "saved": { "tier":"moment","essential":true,"level":3,"feel":"a full stop: the walk is kept (five falls home, with body underneath)",
+   "voices": [
+    {"wave":"sine","f":880,"at":0,"gain":-21,"attack":3,"hold":0,"decay":200,"partials":[{"k":2,"gain":-12,"decay":0.4}],"contact":{"gain":-20,"bp":2400,"q":1,"decay":4}},
+    {"wave":"sine","f":587.33,"at":95,"gain":-19,"attack":3,"hold":0,"decay":480,"partials":[{"k":2,"gain":-9,"decay":0.4}]},
+    {"wave":"sine","f":1174.66,"at":95,"gain":-26,"attack":3,"hold":0,"decay":380},
+    {"wave":"sine","f":293.66,"at":95,"gain":-27,"attack":8,"hold":0,"decay":420,"partials":[{"k":2,"gain":-3,"decay":0.6}]}
+   ] },
+  "goal": { "tier":"hero","essential":true,"level":1.5,"feel":"the ring closes: a rising chord that blooms and hangs in the air for a second, once a day",
+   "voices": [
+    {"wave":"sine","f":587.33,"at":0,"gain":-18,"attack":3,"hold":0,"decay":650,"partials":[{"k":2,"gain":-9,"decay":0.4}],"contact":{"gain":-20,"bp":2200,"q":1,"decay":5}},
+    {"wave":"sine","f":880,"at":80,"gain":-19,"attack":3,"hold":0,"decay":650,"partials":[{"k":2,"gain":-12,"decay":0.4}]},
+    {"wave":"sine","f":1174.66,"at":160,"gain":-19,"attack":3,"hold":0,"decay":750,"partials":[{"k":2,"gain":-14,"decay":0.4}]},
+    {"wave":"sine","f":1479.98,"at":240,"gain":-19,"attack":3,"hold":0,"decay":900,"partials":[{"k":2,"gain":-16,"decay":0.35}],"contact":{"gain":-22,"bp":3200,"q":1.2,"decay":4}},
+    {"wave":"sine","f":293.66,"at":240,"gain":-26,"attack":40,"hold":0,"decay":900,"partials":[{"k":2,"gain":-4,"decay":0.6}]},
+    {"wave":"sine","f":2349.32,"at":260,"gain":-34,"attack":60,"hold":0,"decay":900,"trem":{"rate":6,"depth":0.35}}
+   ] },
+  "goal.best": { "tier":"hero","essential":true,"level":1.5,"feel":"the goal chord climbs one step further: the best day you have had","extends":"goal",
+   "addVoices": [
+    {"wave":"sine","f":1760,"at":330,"gain":-21,"attack":3,"hold":0,"decay":900,"partials":[{"k":2,"gain":-18,"decay":0.3}],"contact":{"gain":-22,"bp":3400,"q":1.2,"decay":4}}
+   ] }
+ }
+}

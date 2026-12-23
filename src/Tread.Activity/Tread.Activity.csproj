@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Tread.Activity</RootNamespace>
+    <!-- The recording rules and the merge rule: the host and the data layer call it, so its API is documented. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tread.Core\Tread.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Tread.Activity.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <!-- The app under test runs as it is, on Kestrel on a free port of 127.0.0.1. -->
+    <RootNamespace>Tread.App.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Tread.App\Tread.App.csproj" />
+    <!-- Built, never referenced: the plugin test copies its .dll into a drivers folder and the app loads it from
+         there, in its own load context, as it would a driver someone installed. -->
+    <ProjectReference Include="..\..\samples\Tread.Drivers.Sample\Tread.Drivers.Sample.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>SampleDriverFolder</_Parameter1>
+      <_Parameter2>$(MSBuildThisFileDirectory)..\..\samples\Tread.Drivers.Sample\bin\$(Configuration)\net10.0</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

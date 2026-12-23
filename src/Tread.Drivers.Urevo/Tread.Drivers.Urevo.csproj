@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Tread.Drivers.Urevo</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tread.Core\Tread.Core.csproj" />
+    <!-- FTMS Treadmill Data, for the energy of pads whose own frames carry none. -->
+    <ProjectReference Include="..\Tread.Drivers.Ftms\Tread.Drivers.Ftms.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Tread.Drivers.Tests" />
+  </ItemGroup>
+
+</Project>

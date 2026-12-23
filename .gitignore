@@ -1,0 +1,15 @@
+node_modules
+bin
+obj
+/dist
+.DS_Store
+*.user
+.idea
+.vs
+# The built page is embedded from here; it is produced by `pnpm build` in web/.
+/src/Tread.App/wwwroot
+# Local databases made while developing.
+*.db
+*.db-shm
+*.db-wal
+.session-notes/

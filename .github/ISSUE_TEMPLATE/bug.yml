@@ -1,0 +1,31 @@
+name: Bug
+description: Something in Tread does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tread and macOS versions
+      placeholder: Tread 0.1.0, macOS 26.2
+    validations:
+      required: true
+  - type: input
+    id: treadmill
+    attributes:
+      label: Treadmill
+      description: Its model, and the driver shown on the Devices page.
+      placeholder: Urevo URTM028, driver "Urevo walking pads"
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        The last lines of `~/Library/Application Support/Tread/tread.log`. Read them before you paste: they can name
+        your treadmill's serial number, its Bluetooth address and folders on your Mac.
+      render: text

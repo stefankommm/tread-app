@@ -1,0 +1,23 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Tread.Core/Tread.Core.csproj" />
+    <Project Path="src/Tread.Drivers.Urevo/Tread.Drivers.Urevo.csproj" />
+    <Project Path="src/Tread.Drivers.Ftms/Tread.Drivers.Ftms.csproj" />
+    <Project Path="src/Tread.Drivers.Simulator/Tread.Drivers.Simulator.csproj" />
+    <Project Path="src/Tread.Activity/Tread.Activity.csproj" />
+    <Project Path="src/Tread.Data/Tread.Data.csproj" />
+    <Project Path="src/Tread.Health/Tread.Health.csproj" />
+    <Project Path="src/Tread.Mac/Tread.Mac.csproj" />
+    <Project Path="src/Tread.App/Tread.App.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/upgrade-check/UpgradeCheck.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Tread.Drivers.Tests/Tread.Drivers.Tests.csproj" />
+    <Project Path="tests/Tread.Activity.Tests/Tread.Activity.Tests.csproj" />
+    <Project Path="tests/Tread.Health.Tests/Tread.Health.Tests.csproj" />
+    <Project Path="tests/Tread.Mac.Tests/Tread.Mac.Tests.csproj" />
+    <Project Path="tests/Tread.App.Tests/Tread.App.Tests.csproj" />
+  </Folder>
+</Solution>

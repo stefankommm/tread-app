@@ -1,0 +1,785 @@
+{
+ "valid": [
+  {
+   "name": "idle (no session), 5 bytes",
+   "hex": "0251000b03",
+   "len": 5,
+   "source": "poke-20260823-142325.jsonl",
+   "checksum_rule": "A frame[1..len-2)",
+   "expect": {
+    "kind": "status",
+    "state": "idle",
+    "state_raw": 0,
+    "speed_tenths": 0,
+    "duration_s": 0,
+    "distance_raw": 0,
+    "calories_tenths": 0,
+    "steps": 0,
+    "countdown_s": null
+   }
+  },
+  {
+   "name": "countdown 3",
+   "hex": "025102030c03",
+   "len": 6,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "A frame[1..len-2)",
+   "expect": {
+    "kind": "status",
+    "state": "starting",
+    "state_raw": 2,
+    "speed_tenths": 0,
+    "duration_s": 0,
+    "distance_raw": 0,
+    "calories_tenths": 0,
+    "steps": 0,
+    "countdown_s": 3
+   }
+  },
+  {
+   "name": "countdown 2",
+   "hex": "025102020f03",
+   "len": 6,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "A frame[1..len-2)",
+   "expect": {
+    "kind": "status",
+    "state": "starting",
+    "state_raw": 2,
+    "speed_tenths": 0,
+    "duration_s": 0,
+    "distance_raw": 0,
+    "calories_tenths": 0,
+    "steps": 0,
+    "countdown_s": 2
+   }
+  },
+  {
+   "name": "countdown 1",
+   "hex": "025102010e03",
+   "len": 6,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "A frame[1..len-2)",
+   "expect": {
+    "kind": "status",
+    "state": "starting",
+    "state_raw": 2,
+    "speed_tenths": 0,
+    "duration_s": 0,
+    "distance_raw": 0,
+    "calories_tenths": 0,
+    "steps": 0,
+    "countdown_s": 1
+   }
+  },
+  {
+   "name": "running, first frame of listen capture",
+   "hex": "0251031900440004001d005c00000000008703",
+   "len": 19,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 25,
+    "duration_s": 68,
+    "distance_raw": 4,
+    "calories_tenths": 29,
+    "steps": 92,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "running, speed changed to 3.0 from remote",
+   "hex": "0251031e00460004001d005f0000000000bd03",
+   "len": 19,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 30,
+    "duration_s": 70,
+    "distance_raw": 4,
+    "calories_tenths": 29,
+    "steps": 95,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "running, speed 3.5",
+   "hex": "0251032300470004001e00600000000000b503",
+   "len": 19,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 35,
+    "duration_s": 71,
+    "distance_raw": 4,
+    "calories_tenths": 30,
+    "steps": 96,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "pausing, first frame after remote stop (dur +1 then frozen)",
+   "hex": "02510417004e00050021006b0000000000a003",
+   "len": 19,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "pausing",
+    "state_raw": 4,
+    "speed_tenths": 23,
+    "duration_s": 78,
+    "distance_raw": 5,
+    "calories_tenths": 33,
+    "steps": 107,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "pausing, ramp mid",
+   "hex": "0251040c004e00050021006f0000000000a903",
+   "len": 19,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "pausing",
+    "state_raw": 4,
+    "speed_tenths": 12,
+    "duration_s": 78,
+    "distance_raw": 5,
+    "calories_tenths": 33,
+    "steps": 111,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "pausing, ramp low",
+   "hex": "02510403004e0005002100710000000000b603",
+   "len": 19,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "pausing",
+    "state_raw": 4,
+    "speed_tenths": 3,
+    "duration_s": 78,
+    "distance_raw": 5,
+    "calories_tenths": 33,
+    "steps": 113,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "stopped, totals frozen",
+   "hex": "02510a00004e0005002100710000000000b503",
+   "len": 19,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "stopped",
+    "state_raw": 10,
+    "speed_tenths": 0,
+    "duration_s": 78,
+    "distance_raw": 5,
+    "calories_tenths": 33,
+    "steps": 113,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "running, first frame after resume (same dur/steps as stopped)",
+   "hex": "02510319004e00050021007100000000005b03",
+   "len": 19,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 25,
+    "duration_s": 78,
+    "distance_raw": 5,
+    "calories_tenths": 33,
+    "steps": 113,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "pausing spd=2 (2nd cycle)",
+   "hex": "02510402007e0008003600ba00000000002603",
+   "len": 19,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "pausing",
+    "state_raw": 4,
+    "speed_tenths": 2,
+    "duration_s": 126,
+    "distance_raw": 8,
+    "calories_tenths": 54,
+    "steps": 186,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "stopped, steps +1 after stop (187)",
+   "hex": "02510a00007e0008003600bb0000000000db03",
+   "len": 19,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "stopped",
+    "state_raw": 10,
+    "speed_tenths": 0,
+    "duration_s": 126,
+    "distance_raw": 8,
+    "calories_tenths": 54,
+    "steps": 187,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "running, steps=255 (low byte max)",
+   "hex": "0251031900af000c004b00ff00000000007b03",
+   "len": 19,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 25,
+    "duration_s": 175,
+    "distance_raw": 12,
+    "calories_tenths": 75,
+    "steps": 255,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "running, steps=257 (high byte carry)",
+   "hex": "0251031900b0000c004c000101000000007c03",
+   "len": 19,
+   "source": "listen-20260823-140507.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 25,
+    "duration_s": 176,
+    "distance_raw": 12,
+    "calories_tenths": 76,
+    "steps": 257,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "running, duration=511",
+   "hex": "0251031900ff012300dd00da0200000000a203",
+   "len": 19,
+   "source": "selftest-20260823-141224.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 25,
+    "duration_s": 511,
+    "distance_raw": 35,
+    "calories_tenths": 221,
+    "steps": 730,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "running, duration=512 (carry)",
+   "hex": "025103190000022300de00db0200000000a603",
+   "len": 19,
+   "source": "selftest-20260823-141224.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 25,
+    "duration_s": 512,
+    "distance_raw": 35,
+    "calories_tenths": 222,
+    "steps": 731,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "running, frame used in old Rust unit test",
+   "hex": "0251031900af0341009901410500000000b503",
+   "len": 19,
+   "source": "poke-20260823-142006.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 25,
+    "duration_s": 943,
+    "distance_raw": 65,
+    "calories_tenths": 409,
+    "steps": 1345,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "running, checksum byte == 0x5A (covered sum == 0 mod 256)",
+   "hex": "02510319000b044700c101c705000000005a03",
+   "len": 19,
+   "source": "poke-20260823-142140.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 25,
+    "duration_s": 1035,
+    "distance_raw": 71,
+    "calories_tenths": 449,
+    "steps": 1479,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "running, first status after BLE set-speed 3.0",
+   "hex": "0251031e000c044700c101c805000000005d03",
+   "len": 19,
+   "source": "poke-20260823-142140.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 30,
+    "duration_s": 1036,
+    "distance_raw": 71,
+    "calories_tenths": 449,
+    "steps": 1480,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "running, first status after BLE set-speed 2.5",
+   "hex": "02510319002f044a00d2010106000000002903",
+   "len": 19,
+   "source": "poke-20260823-142215.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 25,
+    "duration_s": 1071,
+    "distance_raw": 74,
+    "calories_tenths": 466,
+    "steps": 1537,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "pausing, first frame after BLE stop (speed still 25)",
+   "hex": "025104190052044d00e1013306000000008103",
+   "len": 19,
+   "source": "poke-20260823-142251.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "pausing",
+    "state_raw": 4,
+    "speed_tenths": 25,
+    "duration_s": 1106,
+    "distance_raw": 77,
+    "calories_tenths": 481,
+    "steps": 1587,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "pausing, speed already 0",
+   "hex": "025104000052044d00e1013b06000000009003",
+   "len": 19,
+   "source": "poke-20260823-142251.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "pausing",
+    "state_raw": 4,
+    "speed_tenths": 0,
+    "duration_s": 1106,
+    "distance_raw": 77,
+    "calories_tenths": 481,
+    "steps": 1595,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "stopped after BLE stop",
+   "hex": "02510a000052044d00e1013b06000000008a03",
+   "len": 19,
+   "source": "poke-20260823-142251.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "stopped",
+    "state_raw": 10,
+    "speed_tenths": 0,
+    "duration_s": 1106,
+    "distance_raw": 77,
+    "calories_tenths": 481,
+    "steps": 1595,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "stopped, steps +1 (1596)",
+   "hex": "02510a000052044d00e1013c06000000008b03",
+   "len": 19,
+   "source": "poke-20260823-142251.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "stopped",
+    "state_raw": 10,
+    "speed_tenths": 0,
+    "duration_s": 1106,
+    "distance_raw": 77,
+    "calories_tenths": 481,
+    "steps": 1596,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "running, fresh BLE-opened session, first frame, bytes13..16 = 00 04 00 0e",
+   "hex": "0251030a0000000000000000000004000e4503",
+   "len": 19,
+   "source": "seq-20260823-142529.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 10,
+    "duration_s": 0,
+    "distance_raw": 0,
+    "calories_tenths": 0,
+    "steps": 0,
+    "countdown_s": null,
+    "tail_13_17": "0004000e"
+   }
+  },
+  {
+   "name": "running, fresh session, calories first tick",
+   "hex": "0251030a0003000000010000000004000e7903",
+   "len": 19,
+   "source": "seq-20260823-142529.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 10,
+    "duration_s": 3,
+    "distance_raw": 0,
+    "calories_tenths": 1,
+    "steps": 0,
+    "countdown_s": null,
+    "tail_13_17": "0004000e"
+   }
+  },
+  {
+   "name": "running, fresh session, last captured",
+   "hex": "0251030a000f000000040000000004000e6803",
+   "len": 19,
+   "source": "seq-20260823-142529.jsonl",
+   "checksum_rule": "B frame[2..17)",
+   "expect": {
+    "kind": "status",
+    "state": "running",
+    "state_raw": 3,
+    "speed_tenths": 10,
+    "duration_s": 15,
+    "distance_raw": 0,
+    "calories_tenths": 4,
+    "steps": 0,
+    "countdown_s": null,
+    "tail_13_17": "0004000e"
+   }
+  },
+  {
+   "name": "limits reply to 50 02 (max 60, min 10)",
+   "hex": "0250023c0ac203",
+   "len": 7,
+   "source": "poke-20260823-142006.jsonl",
+   "checksum_rule": "A frame[1..len-2)",
+   "expect": {
+    "kind": "limits",
+    "max_tenths": 60,
+    "min_tenths": 10
+   }
+  },
+  {
+   "name": "ack of start/open-session (NOT an echo: payload 01 03)",
+   "hex": "025301030d03",
+   "len": 6,
+   "source": "seq-20260823-142529.jsonl",
+   "checksum_rule": "A frame[1..len-2)",
+   "expect": {
+    "kind": "other",
+    "msg_type": 83,
+    "payload": "0103"
+   }
+  },
+  {
+   "name": "ack/echo of set-speed 3.0",
+   "hex": "0253021e002903",
+   "len": 7,
+   "source": "poke-20260823-142140.jsonl",
+   "checksum_rule": "A frame[1..len-2)",
+   "expect": {
+    "kind": "other",
+    "msg_type": 83,
+    "payload": "021e00"
+   }
+  },
+  {
+   "name": "ack/echo of set-speed 2.5",
+   "hex": "02530219003403",
+   "len": 7,
+   "source": "poke-20260823-142215.jsonl",
+   "checksum_rule": "A frame[1..len-2)",
+   "expect": {
+    "kind": "other",
+    "msg_type": 83,
+    "payload": "021900"
+   }
+  },
+  {
+   "name": "ack/echo of stop",
+   "hex": "02530a0703",
+   "len": 5,
+   "source": "poke-20260823-142251.jsonl",
+   "checksum_rule": "A frame[1..len-2)",
+   "expect": {
+    "kind": "other",
+    "msg_type": 83,
+    "payload": "0a"
+   }
+  },
+  {
+   "name": "ack/echo of end-session",
+   "hex": "0253030c03",
+   "len": 5,
+   "source": "poke-20260823-142325.jsonl",
+   "checksum_rule": "A frame[1..len-2)",
+   "expect": {
+    "kind": "other",
+    "msg_type": 83,
+    "payload": "03"
+   }
+  }
+ ],
+ "commands": [
+  {
+   "name": "subscribe / start status stream",
+   "hex": "02510b03"
+  },
+  {
+   "name": "query limits",
+   "hex": "0250020803"
+  },
+  {
+   "name": "start = open session, 8 zero target bytes",
+   "hex": "02530100000000000000000e03"
+  },
+  {
+   "name": "stop (pause, keeps session)",
+   "hex": "02530a0703"
+  },
+  {
+   "name": "end session",
+   "hex": "0253030c03"
+  },
+  {
+   "name": "set speed 1.0 (tenths=10, min)",
+   "hex": "0253020a000503"
+  },
+  {
+   "name": "set speed 2.5 (25)",
+   "hex": "02530219003403"
+  },
+  {
+   "name": "set speed 3.0 (30)",
+   "hex": "0253021e002903"
+  },
+  {
+   "name": "set speed 6.0 (60, max)",
+   "hex": "0253023c00cb03"
+  },
+  {
+   "name": "set speed tenths=6 (old Rust test; E1L 0.6 mph)",
+   "hex": "02530206000103"
+  },
+  {
+   "name": "set speed tenths=300 (u16 LE encoding check, out of range for device)",
+   "hex": "0253022c01d803"
+  },
+  {
+   "name": "UNVERIFIED-on-E3S resume (seen as notification on E1L)",
+   "hex": "0253090603"
+  },
+  {
+   "name": "UNVERIFIED-on-E3S 0x40 query sent by official app (E1L)",
+   "hex": "0240021803"
+  },
+  {
+   "name": "UNVERIFIED-on-E3S 0x50 03 query sent by official app (E1L)",
+   "hex": "0250030903"
+  }
+ ],
+ "reject": [
+  {
+   "name": "duration byte flipped (old Rust test)",
+   "hex": "0251031900500341009901410500000000b503",
+   "expect": "reject"
+  },
+  {
+   "name": "single bit flip in steps",
+   "hex": "0251031900af0341009901400500000000b503",
+   "expect": "reject"
+  },
+  {
+   "name": "19-byte frame whose checksum was computed WITH the type byte (rule A) - must fail",
+   "hex": "0251031900af03410099014105000000001a03",
+   "expect": "reject"
+  },
+  {
+   "name": "19-byte frame whose checksum covers STX+type (E1L stream rule C) - must fail on E3S",
+   "hex": "0251031900af03410099014105000000001803",
+   "expect": "reject"
+  },
+  {
+   "name": "idle frame with rule-B checksum (0x5A) - must fail",
+   "hex": "0251005a03",
+   "expect": "reject"
+  },
+  {
+   "name": "countdown frame, wrong checksum (this is a REAL E1L countdown-3 frame; E1L stream uses a different rule)",
+   "hex": "025102030203",
+   "expect": "reject"
+  },
+  {
+   "name": "truncated to 18 bytes (ETX lost)",
+   "hex": "0251031900af0341009901410500000000b5",
+   "expect": "reject"
+  },
+  {
+   "name": "18 bytes ending in ETX (one zero byte dropped mid-frame)",
+   "hex": "0251031900af03410099014105000000b503",
+   "expect": "reject"
+  },
+  {
+   "name": "ETX replaced",
+   "hex": "0251031900af0341009901410500000000b504",
+   "expect": "reject"
+  },
+  {
+   "name": "STX replaced",
+   "hex": "0351031900af0341009901410500000000b503",
+   "expect": "reject"
+  },
+  {
+   "name": "two valid frames concatenated in one notification (never observed)",
+   "hex": "0251031900af0341009901410500000000b5030251000b03",
+   "expect": "reject"
+  },
+  {
+   "name": "too short",
+   "hex": "025103",
+   "expect": "reject"
+  },
+  {
+   "name": "empty",
+   "hex": "",
+   "expect": "reject"
+  },
+  {
+   "name": "trailing garbage byte",
+   "hex": "0251031900af0341009901410500000000b50300",
+   "expect": "reject"
+  }
+ ],
+ "odd": [
+  {
+   "name": "SYNTHETIC unknown state 0x07, valid rule-B checksum -> status with state=unknown (do not drop silently)",
+   "hex": "0251071900af0341009901410500000000a903",
+   "expect": {
+    "kind": "status",
+    "state": "unknown",
+    "state_raw": 7,
+    "speed_tenths": 25,
+    "duration_s": 943,
+    "distance_raw": 65,
+    "calories_tenths": 409,
+    "steps": 1345,
+    "countdown_s": null,
+    "tail_13_17": "00000000"
+   }
+  },
+  {
+   "name": "SYNTHETIC unknown message type 0x40 reply shape (20 bytes, real E1L frame, rule A) -> other",
+   "hex": "0240020100000000000000000000000000001903",
+   "expect": {
+    "kind": "other",
+    "msg_type": 64,
+    "payload": "02010000000000000000000000000000"
+   }
+  },
+  {
+   "name": "REAL E1L idle is 6 bytes (payload 00 00), rule A valid; old Rust parser REJECTS it (no 6-byte idle shape)",
+   "hex": "025100000b03",
+   "expect": null
+  }
+ ]
+}

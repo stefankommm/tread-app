@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A driver the app loads from ~/Library/Application Support/Tread/drivers. Copy this folder to start yours. -->
+  <PropertyGroup>
+    <RootNamespace>Tread.Drivers.Sample</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Compile against the app's contract, but never ship a copy of it: the app brings its own, and a second
+         copy would make the app's types and yours different types. Outside this repository, reference a
+         Tread.Core.dll you built from it instead, with the same settings (docs/writing-a-driver.md). -->
+    <ProjectReference Include="..\..\src\Tread.Core\Tread.Core.csproj" Private="false" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+</Project>

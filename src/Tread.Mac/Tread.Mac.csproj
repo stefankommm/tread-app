@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Tread.Mac</RootNamespace>
+    <!-- objc_msgSend through LibraryImport, and the Objective-C callbacks are unmanaged function pointers. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tread.Core\Tread.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Tread.Mac.Tests" />
+    <!-- The demo's self-test looks at views and hit testing that the public API has no reason to show. -->
+    <InternalsVisibleTo Include="MacShellDemo" />
+  </ItemGroup>
+
+</Project>

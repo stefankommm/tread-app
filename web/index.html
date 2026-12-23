@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Before first paint: follow the system theme (index.css keys dark mode on the .dark class), and mark how the
+      // page is shown, so the desktop window's traffic-light gap and the popover's transparent ground are right from
+      // the first frame.
+      ;(function () {
+        var root = document.documentElement
+        var q = window.matchMedia("(prefers-color-scheme: dark)")
+        // A theme picked in Settings ("tread-theme", views/settings/theme.ts) wins over the system's.
+        var picked = function () { try { return localStorage.getItem("tread-theme") } catch (e) { return null } }
+        var apply = function () { var t = picked(); root.classList.toggle("dark", t ? t === "dark" : q.matches) }
+        apply()
+        q.addEventListener("change", apply)
+        window.addEventListener("storage", function (e) { if (e.key === "tread-theme") apply() })
+        var search = new URLSearchParams(location.search)
+        if (search.get("shell") === "desktop") root.classList.add("desktop-shell")
+        if (search.get("view") === "mini") root.classList.add("mini-view")
+      })()
+    </script>
+    <title>Tread</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

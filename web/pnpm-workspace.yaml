@@ -1,0 +1,3 @@
+# pnpm runs a dependency's install script only when it is allowed here; without this, `pnpm install` fails.
+allowBuilds:
+  esbuild: true

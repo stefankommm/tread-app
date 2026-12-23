@@ -1,0 +1,62 @@
+{
+  "data": {
+    "metrics": [
+      {
+        "name": "step_count",
+        "units": "count",
+        "data": [
+          { "qty": 112, "date": "2026-11-25 09:00:00 +0100", "source": "Sam’s iPhone" },
+          { "qty": 98.5, "date": "2026-11-25 09:01:00 +0100", "source": "Sam’s iPhone" },
+          { "qty": 64, "date": "2026-11-25 09:04:00 +0100", "source": "Sam’s iPhone" },
+          { "qty": 108, "date": "2026-11-25 09:00:00 +0100", "source": "Sam’s Apple Watch" },
+          { "qty": 101, "date": "2026-11-25 09:01:00 +0100", "source": "Sam’s Apple Watch" },
+          { "qty": 120, "date": "2026-11-25 09:02:00 +0100", "source": "Sam’s iPhone|Sam’s Apple Watch" },
+          { "qty": 30, "date": "2026-11-25 23:59:00 +0100", "source": "Sam’s iPhone" },
+          { "qty": 12, "date": "2026-11-25 09:05:00 +0100" },
+          { "qty": "n/a", "date": "2026-11-25 09:06:00 +0100", "source": "Sam’s iPhone" },
+          { "qty": -4, "date": "2026-11-25 09:07:00 +0100", "source": "Sam’s iPhone" },
+          { "qty": 40, "source": "Sam’s iPhone" },
+          { "qty": 40, "date": "25.11.2026 9:08", "source": "Sam’s iPhone" }
+        ]
+      },
+      {
+        "name": "walking_running_distance",
+        "units": "mi",
+        "data": [
+          { "qty": 0.0621371, "date": "2026-11-25 09:00:00 +0100", "source": "Sam’s iPhone" },
+          { "qty": "0.031", "date": "2026-11-25 09:01:00 +0100", "source": "Sam’s iPhone" }
+        ]
+      },
+      {
+        "name": "active_energy",
+        "units": "kJ",
+        "data": [
+          { "qty": 41.84, "date": "2026-11-25 09:00:00 +0100", "source": "Sam’s Apple Watch" }
+        ]
+      },
+      {
+        "name": "heart_rate",
+        "units": "count/min",
+        "data": [
+          { "Min": 88, "Avg": 97.5, "Max": 104, "date": "2026-11-25 09:00:00 +0100", "source": "Sam’s Apple Watch" },
+          { "Min": 90, "Avg": 99, "Max": 110, "date": "2026-11-25 09:01:00 +0100", "source": "Sam’s Apple Watch" }
+        ]
+      },
+      {
+        "name": "basal_energy_burned",
+        "units": "kcal",
+        "data": [
+          { "qty": 1.2, "date": "2026-11-25 09:00:00 +0100", "source": "Sam’s Apple Watch" }
+        ]
+      },
+      {
+        "name": "walking_running_distance",
+        "units": "furlong",
+        "data": [
+          { "qty": 1, "date": "2026-11-25 09:00:00 +0100", "source": "Odd App" }
+        ]
+      }
+    ],
+    "workouts": []
+  }
+}

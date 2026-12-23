@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- A stand-in for Tread.App's shell: Kestrel serves two stand-in pages, Photino shows one, the menu bar popover
+       the other. Run by hand, or with the self-test flag (see run-selftest.sh). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>MacShellDemo</RootNamespace>
+    <AssemblyName>MacShellDemo</AssemblyName>
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Photino.NET" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Tread.Mac\Tread.Mac.csproj" />
+  </ItemGroup>
+
+</Project>

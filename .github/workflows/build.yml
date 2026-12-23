@@ -1,0 +1,113 @@
+name: Build
+
+# Every push and pull request is tested and packed. Pushing a tag such as v0.1.0 also publishes a release with
+# Tread.dmg and Tread.pkg; the tag must name the version in Directory.Build.props.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Tests
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      # The page first: the app embeds it, and some of its tests ask for it.
+      - name: Page
+        working-directory: web
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm lint
+          pnpm test
+          pnpm build
+      - name: Build
+        run: dotnet build Tread.slnx
+      - name: Test
+        run: dotnet test Tread.slnx --no-build
+
+  package:
+    name: Disk image and installer
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag names the app's version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -n 1)
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "::error::The tag is $GITHUB_REF_NAME, Directory.Build.props says $version"; exit 1; }
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Build Tread.dmg and Tread.pkg
+        run: ./publish.sh dmg
+      - name: Build the sample driver, for the checks
+        run: dotnet build samples/Tread.Drivers.Sample
+      - name: Check the disk image
+        run: |
+          hdiutil verify dist/Tread.dmg
+          hdiutil attach dist/Tread.dmg -nobrowse -readonly -mountpoint /tmp/tread-dmg
+          codesign --verify --deep --strict /tmp/tread-dmg/Tread.app
+          test -L /tmp/tread-dmg/Applications
+          tools/smoke-test.sh /tmp/tread-dmg/Tread.app
+          hdiutil detach /tmp/tread-dmg
+      - name: Check the installer
+        run: |
+          sudo installer -pkg dist/Tread.pkg -target /
+          codesign --verify --deep --strict /Applications/Tread.app
+          tools/smoke-test.sh /Applications/Tread.app
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Tread
+          path: |
+            dist/Tread.dmg
+            dist/Tread.pkg
+          if-no-files-found: error
+
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: Tread
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shasum -a 256 Tread.dmg Tread.pkg > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" Tread.dmg Tread.pkg SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "Tread $GITHUB_REF_NAME" --generate-notes

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Proves that the app's migrations bring a real database up to the newest schema with its walks intact, on a copy:
+       the database given is only ever copied. See Program.cs and run.sh. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>UpgradeCheck</RootNamespace>
+    <AssemblyName>UpgradeCheck</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Tread.Data\Tread.Data.csproj" />
+  </ItemGroup>
+
+</Project>

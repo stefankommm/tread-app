@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HealthData [
+<!-- HealthKit Export Version: 14 -->
+<!ELEMENT HealthData (ExportDate,Me,(Record|Correlation|Workout|ActivitySummary|ClinicalRecord|Audiogram|VisionPrescription)*)>
+<!ATTLIST HealthData
+  locale CDATA #REQUIRED
+>
+<!ELEMENT ExportDate EMPTY>
+<!ATTLIST ExportDate
+  value CDATA "#REQUIRED
+>
+<!ELEMENT Me EMPTY>
+<!ATTLIST Me
+  HKCharacteristicTypeIdentifierDateOfBirth         CDATA #REQUIRED
+  HKCharacteristicTypeIdentifierBiologicalSex       CDATA #REQUIRED
+  HKCharacteristicTypeIdentifierBloodType           CDATA #REQUIRED
+  HKCharacteristicTypeIdentifierFitzpatrickSkinType CDATA #REQUIRED
+  HKCharacteristicTypeIdentifierCardioFitnessMedicationsUse CDATA #REQUIRED
+>
+<!ELEMENT Record ((MetadataEntry|HeartRateVariabilityMetadataList)*)>
+<!ATTLIST Record
+  type          CDATA #REQUIRED
+  unit          CDATA #IMPLIED
+  value         CDATA #IMPLIED
+  sourceName    CDATA #REQUIRED
+  sourceVersion CDATA #IMPLIED
+  device        CDATA #IMPLIED
+  creationDate  CDATA #IMPLIED
+  startDate     CDATA #REQUIRED
+  endDate       CDATA #REQUIRED
+>
+<!-- Note: Any Records that appear as children of a correlation also appear as top-level records in this document. -->
+<!ELEMENT Correlation ((MetadataEntry|Record)*)>
+<!ATTLIST Correlation
+  type          CDATA #REQUIRED
+  sourceName    CDATA #REQUIRED
+  sourceVersion CDATA #IMPLIED
+  device        CDATA #IMPLIED
+  creationDate  CDATA #IMPLIED
+  startDate     CDATA #REQUIRED
+  endDate       CDATA #REQUIRED
+>
+<!ELEMENT Workout ((MetadataEntry|WorkoutEvent|WorkoutRoute|WorkoutStatistics)*)>
+<!ATTLIST Workout
+  workoutActivityType   CDATA #REQUIRED
+  duration              CDATA #IMPLIED
+  durationUnit          CDATA #IMPLIED
+  sourceName            CDATA #REQUIRED
+  sourceVersion         CDATA #IMPLIED
+  device                CDATA #IMPLIED
+  creationDate          CDATA #IMPLIED
+  startDate             CDATA #REQUIRED
+  endDate               CDATA #REQUIRED
+>
+<!ELEMENT WorkoutEvent ((MetadataEntry)*)>
+<!ATTLIST WorkoutEvent
+  type         CDATA #REQUIRED
+  date         CDATA #REQUIRED
+  duration     CDATA #IMPLIED
+  durationUnit CDATA #IMPLIED
+>
+<!ELEMENT WorkoutStatistics EMPTY>
+<!ATTLIST WorkoutStatistics
+  type      CDATA #REQUIRED
+  startDate CDATA #REQUIRED
+  endDate   CDATA #REQUIRED
+  sum       CDATA #IMPLIED
+  unit      CDATA #IMPLIED
+>
+<!ELEMENT MetadataEntry EMPTY>
+<!ATTLIST MetadataEntry
+  key   CDATA #REQUIRED
+  value CDATA #REQUIRED
+>
+<!ELEMENT ActivitySummary EMPTY>
+<!ATTLIST ActivitySummary
+  dateComponents           CDATA #IMPLIED
+  activeEnergyBurned       CDATA #IMPLIED
+  activeEnergyBurnedGoal   CDATA #IMPLIED
+  activeEnergyBurnedUnit   CDATA #IMPLIED
+  appleExerciseTime        CDATA #IMPLIED
+  appleExerciseTimeGoal    CDATA #IMPLIED
+  appleStandHours          CDATA #IMPLIED
+  appleStandHoursGoal      CDATA #IMPLIED
+>
+]>
+<HealthData locale="cs_CZ">
+ <ExportDate value="2026-11-25 10:15:00 +0100"/>
+ <Me HKCharacteristicTypeIdentifierDateOfBirth="" HKCharacteristicTypeIdentifierBiologicalSex="HKBiologicalSexNotSet" HKCharacteristicTypeIdentifierBloodType="HKBloodTypeNotSet" HKCharacteristicTypeIdentifierFitzpatrickSkinType="HKFitzpatrickSkinTypeNotSet" HKCharacteristicTypeIdentifierCardioFitnessMedicationsUse="None"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Sam’s iPhone" sourceVersion="26.1" device="&lt;&lt;HKDevice: 0x30251c370&gt;, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.1, creation date:2026-11-01 08:00:00 +0000&gt;" unit="count" creationDate="2026-11-24 09:05:12 +0100" startDate="2026-11-24 09:00:00 +0100" endDate="2026-11-24 09:04:59 +0100" value="312"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Sam’s Apple Watch" sourceVersion="11.1" device="&lt;&lt;HKDevice: 0x30251c4b0&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch7,1, software:11.1, creation date:2026-11-01 08:00:00 +0000&gt;" unit="count" creationDate="2026-11-24 09:02:15 +0100" startDate="2026-11-24 09:01:10 +0100" endDate="2026-11-24 09:02:10 +0100" value="104"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Sam’s Apple Watch" sourceVersion="11.1" device="&lt;&lt;HKDevice: 0x30251c4b0&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch7,1, software:11.1, creation date:2026-11-01 08:00:00 +0000&gt;" unit="count" creationDate="2026-11-24 09:03:15 +0100" startDate="2026-11-24 09:02:10 +0100" endDate="2026-11-24 09:03:10 +0100" value="98"/>
+ <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Sam’s Apple Watch" sourceVersion="11.1" unit="count/min" creationDate="2026-11-24 09:02:40 +0100" startDate="2026-11-24 09:02:31 +0100" endDate="2026-11-24 09:02:31 +0100" value="104">
+  <MetadataEntry key="HKMetadataKeyHeartRateMotionContext" value="2"/>
+ </Record>
+ <Record type="HKQuantityTypeIdentifierDistanceWalkingRunning" sourceName="Sam’s iPhone" sourceVersion="26.1" unit="km" creationDate="2026-11-24 09:05:12 +0100" startDate="2026-11-24 09:00:00 +0100" endDate="2026-11-24 09:04:59 +0100" value="0.231"/>
+ <Record type="HKQuantityTypeIdentifierDistanceWalkingRunning" sourceName="Sam’s Apple Watch" sourceVersion="11.1" unit="mi" creationDate="2026-11-24 09:02:15 +0100" startDate="2026-11-24 09:01:10 +0100" endDate="2026-11-24 09:02:10 +0100" value="0.0621371"/>
+ <Record type="HKQuantityTypeIdentifierDistanceWalkingRunning" sourceName="Pacer" sourceVersion="12.4.1" unit="m" creationDate="2026-11-24 12:00:00 +0100" startDate="2026-11-24 11:00:00 +0100" endDate="2026-11-24 11:10:00 +0100" value="850"/>
+ <Record type="HKQuantityTypeIdentifierActiveEnergyBurned" sourceName="Sam’s Apple Watch" sourceVersion="11.1" unit="kcal" creationDate="2026-11-24 09:02:15 +0100" startDate="2026-11-24 09:01:10 +0100" endDate="2026-11-24 09:02:10 +0100" value="12.5"/>
+ <Record type="HKQuantityTypeIdentifierActiveEnergyBurned" sourceName="Sam’s iPhone" sourceVersion="26.1" unit="Cal" creationDate="2026-11-24 09:05:12 +0100" startDate="2026-11-24 09:00:00 +0100" endDate="2026-11-24 09:04:59 +0100" value="3.2"/>
+ <Record type="HKQuantityTypeIdentifierActiveEnergyBurned" sourceName="Pacer" sourceVersion="12.4.1" unit="kJ" creationDate="2026-11-24 12:00:00 +0100" startDate="2026-11-24 11:00:00 +0100" endDate="2026-11-24 11:10:00 +0100" value="41.84"/>
+ <Record type="HKQuantityTypeIdentifierFlightsClimbed" sourceName="Sam’s iPhone" sourceVersion="26.1" unit="count" creationDate="2026-11-24 13:00:00 +0100" startDate="2026-11-24 12:40:00 +0100" endDate="2026-11-24 12:41:00 +0100" value="2"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Sam’s iPhone" sourceVersion="26.1" unit="count" creationDate="2026-11-25 00:04:00 +0100" startDate="2026-11-24 23:58:30 +0100" endDate="2026-11-25 00:03:30 +0100" value="420"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Sam’s Apple Watch" sourceVersion="11.0" unit="count" creationDate="2026-10-02 08:11:00 -0400" startDate="2026-10-02 08:00:00 -0400" endDate="2026-10-02 08:10:00 -0400" value="250.5"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Sam’s iPhone" sourceVersion="26.1" unit="count" creationDate="2026-11-24 14:00:00 +0100" startDate="2026-11-24 13:50:00 +0100" endDate="2026-11-24 13:55:00 +0100" value="abc"/>
+ <Record type="HKQuantityTypeIdentifierDistanceWalkingRunning" sourceName="Golf Pal" sourceVersion="3.0" unit="yd" creationDate="2026-11-24 14:00:00 +0100" startDate="2026-11-24 13:50:00 +0100" endDate="2026-11-24 13:55:00 +0100" value="200"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Sam’s iPhone" sourceVersion="26.1" unit="count" creationDate="2026-11-24 14:00:00 +0100" startDate="2026-11-24 14:00:00 +0100" endDate="2026-11-24 13:59:00 +0100" value="10"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Sam’s iPhone" sourceVersion="26.1" unit="count" creationDate="2026-11-24 14:00:00 +0100" startDate="2026-11-24T14:00:00Z" endDate="2026-11-24T14:01:00Z" value="10"/>
+ <Record type="HKQuantityTypeIdentifierActiveEnergyBurned" sourceName="Old App" sourceVersion="1.0" unit="cal" creationDate="2026-11-24 14:00:00 +0100" startDate="2026-11-24 14:00:00 +0100" endDate="2026-11-24 14:10:00 +0100" value="5000"/>
+ <Correlation type="HKCorrelationTypeIdentifierBloodPressure" sourceName="Omron" sourceVersion="7.1" creationDate="2026-11-24 07:30:00 +0100" startDate="2026-11-24 07:30:00 +0100" endDate="2026-11-24 07:30:00 +0100">
+  <MetadataEntry key="HKWasUserEntered" value="0"/>
+  <Record type="HKQuantityTypeIdentifierBloodPressureSystolic" sourceName="Omron" sourceVersion="7.1" unit="mmHg" creationDate="2026-11-24 07:30:00 +0100" startDate="2026-11-24 07:30:00 +0100" endDate="2026-11-24 07:30:00 +0100" value="121"/>
+  <Record type="HKQuantityTypeIdentifierBloodPressureDiastolic" sourceName="Omron" sourceVersion="7.1" unit="mmHg" creationDate="2026-11-24 07:30:00 +0100" startDate="2026-11-24 07:30:00 +0100" endDate="2026-11-24 07:30:00 +0100" value="79"/>
+ </Correlation>
+ <Workout workoutActivityType="HKWorkoutActivityTypeWalking" duration="30.5" durationUnit="min" sourceName="Sam’s Apple Watch" sourceVersion="11.1" creationDate="2026-11-24 18:31:00 +0100" startDate="2026-11-24 18:00:00 +0100" endDate="2026-11-24 18:30:30 +0100">
+  <MetadataEntry key="HKIndoorWorkout" value="1"/>
+  <WorkoutEvent type="HKWorkoutEventTypeSegment" date="2026-11-24 18:00:00 +0100" duration="10" durationUnit="min"/>
+  <WorkoutStatistics type="HKQuantityTypeIdentifierStepCount" startDate="2026-11-24 18:00:00 +0100" endDate="2026-11-24 18:30:30 +0100" sum="3150" unit="count"/>
+ </Workout>
+ <ActivitySummary dateComponents="2026-11-24" activeEnergyBurned="412.3" activeEnergyBurnedGoal="500" activeEnergyBurnedUnit="Cal" appleExerciseTime="35" appleExerciseTimeGoal="30" appleStandHours="10" appleStandHoursGoal="12"/>
+</HealthData>

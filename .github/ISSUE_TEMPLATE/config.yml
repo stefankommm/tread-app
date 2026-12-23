@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Writing a driver for your treadmill
+    url: https://github.com/stefankommm/tread-app/blob/main/docs/writing-a-driver.md
+    about: The guide, with a sample driver to copy.

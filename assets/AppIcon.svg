@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Tread's app icon: two footprints, one stride apart, on the brand orange. The tile follows macOS's icon grid
+       (824 pt square with 100 pt margins, corner radius 185). make-icon.sh turns this into AppIcon.icns. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a1f"/>
+      <stop offset="1" stop-color="#f54900"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.18"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <g id="foot">
+      <path d="M0 -150 C 62 -150 92 -88 88 -10 C 84 62 64 112 56 160 C 48 200 22 222 -6 222 C -40 222 -62 196 -62 152 C -62 104 -86 50 -88 -18 C -90 -98 -58 -150 0 -150 Z"/>
+      <ellipse cx="-44" cy="-212" rx="26" ry="32"/>
+      <ellipse cx="4" cy="-228" rx="24" ry="30"/>
+      <ellipse cx="48" cy="-214" rx="20" ry="26"/>
+      <ellipse cx="80" cy="-186" rx="16" ry="21"/>
+    </g>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#tile)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#shine)"/>
+  <g fill="#fff">
+    <use href="#foot" transform="translate(410 600) rotate(-12) scale(-0.92 0.92)" opacity="0.72"/>
+    <use href="#foot" transform="translate(612 452) rotate(10) scale(0.92)"/>
+  </g>
+</svg>

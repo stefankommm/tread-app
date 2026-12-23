@@ -1,0 +1,713 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./shadcn-tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+/* One typeface, six roles (round-2/visual-system.md and round-5-calm/SYSTEM.md
+   in vybookuj-to-design). Geist everywhere; numbers get tabular-nums (set on
+   <html>), no mono. Tailwind's own sizes (text-xs … text-9xl) keep their
+   defaults and are not used by the app.
+
+     text-heading  18/500  page title: a record's h1, a page's own heading
+     text-title    15/500  section title: cards, dialogs, sheets, the header
+     text-body     14      body: tables, lists, names, notes, menus, fields
+     text-ui       13      secondary: the meta line under a name, row
+                           descriptions; also event chips and bars
+     text-caption  12      caption: badges, timestamps, kbd, and the label
+                           above one value (FieldCaption: sentence case, 400)
+     text-micro    11      dense grids only (week numbers, the day plan)
+     text-display  24/600  a stat's number (tabular-nums)
+     text-stat     32/600  a live number in a card (speed, a day's steps)
+     text-hero     80/600  the one number of the Today page
+     text-body-lg  16      touch only: 16px fields and native-like lists on a
+                           coarse pointer (behind pointer-coarse:/max-md:),
+                           never a plain page class
+
+   Weights (round 5, calm): 400 for everything readable (body, names,
+   amounts, times, labels); 500 only for the h1, section titles, controls and
+   the one grand total; 600 only for display, stat and hero; never 700 in the app.
+
+   Desktop body is 14px; phones read the same 14px, but fields stay 16px on
+   touch (iOS zooms below that). micro and ui set no line-height (they
+   inherit: grid chips size them); the rest carry one (caption 16px, so a
+   badge's 20px box holds it). A role's weight gives way to an explicit
+   font-* class. Don't put a /leading modifier on title/heading/display:
+   Tailwind drops the role's weight with it; use a separate leading-* class.
+
+   Pasted shadcn code maps directly: text-sm → text-body, text-xs →
+   text-caption. New roles must also be registered in cn()'s tailwind-merge
+   config (src/lib/utils.ts), or a following text colour silently drops them. */
+@theme {
+  --text-micro: 0.6875rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: calc(1 / 0.75);
+  --text-ui: 0.8125rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: calc(1.25 / 0.875);
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5;
+  --text-title: 0.9375rem;
+  --text-title--line-height: calc(1.375 / 0.9375);
+  --text-title--font-weight: 500;
+  --text-heading: 1.125rem;
+  --text-heading--line-height: calc(1.625 / 1.125);
+  --text-heading--font-weight: 500;
+  --text-display: 1.5rem;
+  --text-display--line-height: calc(2 / 1.5);
+  --text-display--font-weight: 600;
+
+  /* Tailwind's 4px unit: p-4 is 16px, h-8 32px, as any Tailwind reader
+     expects (it was 4.5px until round 2 of the November 2026 redesign).
+     calc(var(--spacing)*N) and --spacing(N) follow it. Control heights:
+     32px on desktop (h-8; sm 28, lg 36), 40px fields on phones (h-10), and
+     every tap target on a coarse pointer at least 40px (touch-target). */
+  --spacing: 0.25rem;
+
+  /* Motion (Siteplane's defaults.css): ease-panel for sheets and drawers
+     sliding in, ease-collapse for a height reveal (FieldError, folds). */
+  --ease-panel: cubic-bezier(.32,.72,0,1);
+  --ease-collapse: cubic-bezier(.25,.46,.45,.94);
+}
+
+
+/* Elevation above the primitives' own z-50, named so the next component that
+   needs "above the dialog" doesn't invent 500. Tooltips sit top of everything:
+   they can be triggered from inside a popover, which can sit inside a dialog. */
+/* App chrome — the two 48px headers. Above page content and its sticky bits
+   (z-10/z-20, including the tables' loading overlays, which used to tie with
+   the header and win on DOM order), below the primitives' own z-50 dialogs. */
+@utility z-header {
+  z-index: 30;
+}
+
+/* Status overlays that must clear the sticky headers — the unsaved-changes
+   frame's badge deliberately pokes above its own top edge — while staying
+   under the primitives' dialogs at z-50. */
+@utility z-status {
+  z-index: 35;
+}
+
+@utility z-overlay {
+  z-index: 100;
+}
+
+@utility z-tooltip {
+  z-index: 400;
+}
+
+/* The keyboard focus indicator: a solid 2px outline in --ring, offset off
+   the element so it reads on any fill (the old ring-ring/30 halo didn't).
+   Self-contained — it carries its own :focus-visible, so it beats a sibling
+   outline-none. `focus-ring-inset` draws inside the box, for full-bleed rows
+   whose scroll container would clip an outside outline. Set
+   --focus-ring-color to recolour it (destructive buttons).
+
+   Which one:
+     focus-ring        free-standing controls (buttons, pills, swatches,
+                       tabs, dashed EmptySlots, links)
+     focus-ring-inset  anything full-bleed or clipped by an overflow parent:
+                       table rows, RowButton, picker/popover list rows,
+                       SegmentedControl options inside their rail
+     [--focus-ring-color:var(--foreground)]  on a filled active state that is
+                       already the ring colour (time-select's selected slot)
+   cn() treats the two as one group, so a caller's focus-ring-inset replaces a
+   primitive's focus-ring.
+
+   The one other dialect is FIELD FOCUS (round 14). Text fields (Input,
+   Textarea, NativeSelect, NumberField, an InputGroup) wear `field-surface`
+   (below): focused, their hairline rim becomes a 1px inset --ring line,
+   with no halo and no border change; invalid is the same line in red (45%
+   at rest, full while focused). Raised triggers (a Select, a picker
+   button) keep their `shadow-control` and take `data-popup-open:
+   field-focus` while their popup is open. Nothing uses `ring-ring/NN`:
+   eslint (local/no-legacy-focus-ring) warns everywhere. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring-color, var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@utility focus-ring-inset {
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring-color, var(--ring));
+    outline-offset: -2px;
+  }
+}
+
+/* Coarse pointers: grows a small icon button's hit area by 0.5rem on every
+   side (a 27px X becomes ~45px) with an invisible ::after, without changing
+   its look or layout. Mouse users keep the precise target. */
+@utility touch-target {
+  position: relative;
+  @media (pointer: coarse) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -0.5rem;
+    }
+  }
+}
+
+/* Surface levels (round 14, Siteplane's system/styles; tokens in :root):
+     field-surface        a sunk field (Input, Textarea, NativeSelect,
+                          NumberField, an InputGroup): a faint top shade,
+                          a hairline rim, the 1px inset focus line
+     field-surface-soft   the same field resting on a grey fill with no rim
+                          (a name field that must not read as a title)
+     shadow-control       a raised trigger (Select, a picker button, a
+                          ButtonGroup's text); field-focus while it is open
+     Card                 keeps its border and shadow-xs
+     shadow-floating-md   menus, popovers, list popups
+     shadow-floating-lg   dialogs
+     shadow-track / shadow-selection  a segmented track and its pill
+   Dark lifts with edges (white rims), not with deeper shadows. Hairlines
+   (--hairline) are 0.5px on a 2x screen. */
+@utility shadow-control {
+  box-shadow: var(--control-shadow);
+}
+@utility shadow-floating-md {
+  box-shadow: var(--floating-md);
+}
+@utility shadow-floating-lg {
+  box-shadow: var(--floating-lg);
+}
+@utility shadow-track {
+  box-shadow: var(--track-shadow);
+}
+@utility shadow-selection {
+  box-shadow: var(--selection-shadow);
+}
+@utility field-focus {
+  box-shadow: inset 0 0 0 1px var(--ring), var(--field-depth);
+}
+@utility field-surface {
+  border-width: 0;
+  background-image: var(--field-fill);
+  box-shadow: var(--field-depth), inset 0 0 0 var(--hairline) var(--field-rim);
+  transition: color .15s, background-color .15s, box-shadow .15s;
+  &:focus-visible,
+  &:focus-within {
+    box-shadow: inset 0 0 0 1px var(--ring), var(--field-depth);
+  }
+  &[aria-invalid="true"],
+  &:has([aria-invalid="true"]) {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--destructive) 45%, transparent), var(--field-depth);
+  }
+  &[aria-invalid="true"]:focus-visible,
+  &:has([aria-invalid="true"]):focus-within {
+    box-shadow: inset 0 0 0 1px var(--destructive), var(--field-depth);
+  }
+  &:disabled,
+  &[data-disabled] {
+    opacity: .5;
+    background-image: linear-gradient(oklch(0 0 0 / 4%), oklch(0 0 0 / 4%));
+    cursor: not-allowed;
+  }
+}
+@utility field-surface-soft {
+  border-width: 0;
+  background-image: var(--field-fill-soft);
+  box-shadow: none;
+  transition: color .15s, background-color .15s, box-shadow .15s;
+  &:focus-visible,
+  &:focus-within {
+    background-image: none;
+    background-color: var(--background);
+    box-shadow: inset 0 0 0 1px var(--ring), var(--field-depth);
+  }
+  &[aria-invalid="true"],
+  &:has([aria-invalid="true"]) {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--destructive) 45%, transparent), var(--field-depth);
+  }
+  &[aria-invalid="true"]:focus-visible,
+  &:has([aria-invalid="true"]):focus-within {
+    box-shadow: inset 0 0 0 1px var(--destructive), var(--field-depth);
+  }
+  &:disabled,
+  &[data-disabled] {
+    opacity: .5;
+    background-image: linear-gradient(oklch(0 0 0 / 4%), oklch(0 0 0 / 4%));
+    cursor: not-allowed;
+  }
+}
+
+/* A skeleton's sweep (Siteplane's skeleton): a light band crosses the grey
+   once every 2s. Use it as motion-safe:animate-shimmer. */
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@utility animate-shimmer {
+  background-image: linear-gradient(120deg, transparent 40%, var(--shimmer) 50%, transparent 60%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+
+/* A box that scrolls up and down and whose content can grow while it is looked at (a page, the day panel). With a
+   mouse plugged in, macOS draws a classic scroll bar that takes room: if it only came when the content first
+   outgrew the box, everything in the box would move sideways the moment a section opened. `overflow-y: scroll`
+   keeps that room from the start, in every engine (WebKit did not keep it for scrollbar-gutter: stable in our
+   tests). With overlay scroll bars (a trackpad) it takes no room and shows nothing until scrolling. */
+@utility scroll-y-stable {
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+  overscroll-behavior-y: contain;
+}
+
+/* A row that scrolls sideways fades out at the edge with more behind it
+   (TabsList on phones): a scroll-driven animation moves the mask's two
+   fade widths with the scroll position. A row that fits has no scroll
+   timeline, so no fade; a browser without scroll timelines shows none. */
+@property --scroll-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --scroll-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes scroll-fade-x {
+  0% { --scroll-fade-start: 0px; --scroll-fade-end: 1.5rem; }
+  10%, 90% { --scroll-fade-start: 1.5rem; --scroll-fade-end: 1.5rem; }
+  100% { --scroll-fade-start: 1.5rem; --scroll-fade-end: 0px; }
+}
+@utility scroll-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 var(--scroll-fade-start), #000 calc(100% - var(--scroll-fade-end)), transparent);
+  animation: scroll-fade-x linear both;
+  animation-timeline: scroll(self inline);
+}
+
+:root {
+    /* The neutral text steps (round 5, calm), contrast on background / card
+       / muted:
+         foreground          titles, names, body           15.8 / 16.0 / 14.7
+         subtle-foreground   neutral state sentences (a    7.4 / 7.5 / 6.8
+                             clash line), used sparingly
+         muted-foreground    meta lines, labels, units     5.4 / 5.5 / 5.1
+       Nothing readable goes lighter than muted: faint greys (/50, /60) are
+       for disabled text, placeholders and hairlines only. Body ink is a
+       dark grey, not black: at 19.5:1 even regular weight read heavy. */
+    --background: oklch(0.995 0.003 75);
+    --foreground: oklch(0.25 0.006 60);
+    --subtle-foreground: oklch(0.45 0.01 60);
+    --card: oklch(1 0.002 75);
+    --card-foreground: oklch(0.25 0.006 60);
+    --popover: oklch(1 0.002 75);
+    --popover-foreground: oklch(0.25 0.006 60);
+    --primary: oklch(0.646 0.222 41.116);
+    --primary-foreground: oklch(0.98 0.016 73.684);
+    --secondary: oklch(0.97 0.005 70);
+    --secondary-foreground: oklch(0.25 0.006 60);
+    --muted: oklch(0.97 0.005 70);
+    --muted-foreground: oklch(0.52 0.01 60);
+    --accent: oklch(0.97 0.005 70);
+    --accent-foreground: oklch(0.25 0.006 60);
+    --destructive: oklch(0.577 0.245 27.325);
+    /* Status tokens, equal to the Tailwind shades the app already used for
+       these meanings (emerald/amber/sky 700 light, 300 dark). */
+    --success: oklch(0.508 0.118 165.612);
+    --success-foreground: oklch(0.985 0.01 75);
+    --warning: oklch(0.555 0.163 48.998);
+    --warning-foreground: oklch(0.985 0.01 75);
+    --info: oklch(0.5 0.134 242.749);
+    --info-foreground: oklch(0.985 0.01 75);
+    --border: oklch(0.922 0.006 70);
+    --input: oklch(0.922 0.006 70);
+    /* The primary colour at full strength: the old lighter orange, used at
+       /30 for the focus halo, measured 1.3:1. This clears 3:1 against every
+       light surface (3.3:1 on muted, 3.5:1 on the background). */
+    --ring: oklch(0.646 0.222 41.116);
+    --chart-1: oklch(0.837 0.128 66.29);
+    --chart-2: oklch(0.705 0.213 47.604);
+    --chart-3: oklch(0.646 0.222 41.116);
+    --chart-4: oklch(0.553 0.195 38.402);
+    --chart-5: oklch(0.47 0.157 37.304);
+    --radius: 0.65rem;
+    --sidebar: oklch(0.985 0.004 72);
+    --sidebar-foreground: oklch(0.25 0.006 60);
+    --sidebar-primary: oklch(0.646 0.222 41.116);
+    --sidebar-primary-foreground: oklch(0.98 0.016 73.684);
+    --sidebar-accent: oklch(0.97 0.005 70);
+    --sidebar-accent-foreground: oklch(0.25 0.006 60);
+    --sidebar-border: oklch(0.922 0.006 70);
+    --sidebar-ring: oklch(0.708 0 0);
+
+
+    /* Surface levels (round 14, Siteplane's tokens; see the utilities
+       below). --hairline is 1px, 0.5px on a 2x screen; --edge the
+       see-through line of a hairline edge; --overlay the dialog backdrop. */
+    --hairline: 1px;
+    --edge: oklch(0.55 0.01 60 / 17%);
+    --overlay: oklch(0 0 0 / 40%);
+    --shimmer: oklch(1 0 0 / 64%);
+    --field-fill: linear-gradient(oklch(0 0 0 / 2%), transparent);
+    --field-fill-soft: linear-gradient(oklch(0 0 0 / 4%), oklch(0 0 0 / 4%));
+    --field-rim: oklch(0 0 0 / 14%);
+    --field-depth: inset 0 2px 2px -1px oklch(0 0 0 / 4%), inset 0 4px 4px -2px oklch(0 0 0 / 2%), 0 1px 0 oklch(1 0 0);
+    --control-shadow: inset 0 0 0 var(--hairline) oklch(0 0 0 / 12%), inset 0 2px 0 -1px oklch(1 0 0), inset 0 -2px 0 -1px oklch(1 0 0 / 80%), 0 2px 2px -1px oklch(0 0 0 / 4%), 0 4px 4px -2px oklch(0 0 0 / 2%);
+    /* Siteplane's floating shadows as written, its surface colour as
+       --popover and its border width as --hairline. */
+    --floating-md:
+      0 0 0 var(--hairline) transparent,
+      0 0 0 var(--hairline) var(--popover),
+      0 0 0 calc(var(--hairline) * 2) oklch(55% 0.002 107 / 28%),
+      0 0 24px 6px oklch(0% 0 0 / 4%), 0 1.5px 1px oklch(0% 0 0 / 4%),
+      0 1.5px 1px -0.5px oklch(0% 0 0 / 4%),
+      0 3.5px 3px -1.5px oklch(0% 0 0 / 4%), 0 6.5px 6px -3px oklch(0% 0 0 / 4%),
+      0 12.5px 12px -6px oklch(0% 0 0 / 4%),
+      0 24.5px 24px -12px oklch(0% 0 0 / 4%);
+    --floating-lg:
+      0 0 0 var(--hairline) var(--popover),
+      0 0 0 var(--hairline) var(--popover),
+      0 0 0 calc(var(--hairline) * 2) oklch(55% 0.002 107 / 16%),
+      0 0 32px 8px oklch(0% 0 0 / 4%), 0 2px 1px oklch(0% 0 0 / 4%),
+      0 2px 1px -0.5px oklch(0% 0 0 / 4%), 0 4px 3px -1.5px oklch(0% 0 0 / 4%),
+      0 7px 6px -3px oklch(0% 0 0 / 4%), 0 13px 12px -6px oklch(0% 0 0 / 4%),
+      0 25px 24px -12px oklch(0% 0 0 / 4%), 0 49px 48px -24px oklch(0% 0 0 / 4%);
+    --track-fill: oklch(0 0 0 / 4%);
+    --track-shadow: inset 0 2px 2px -1px oklch(0 0 0 / 4%), inset 0 4px 4px -2px oklch(0 0 0 / 4%), inset 0 0 0 0.5px oklch(0 0 0 / 12%);
+    --selection-shadow:
+      inset 0 0.5px 0 oklch(0% 0 0 / 8%), inset 0 -0.5px 0 oklch(0% 0 0 / 16%),
+      inset 0 0 0 0.5px oklch(0% 0 0 / 12%), inset 0 1px 0 #fff, inset 0 -1px 0 oklch(100% 0 0 / 80%),
+      0 2px 2px -1px oklch(0% 0 0 / 4%), 0 4px 4px -2px oklch(0% 0 0 / 2%);
+}
+
+/* A hairline is half a pixel on a 2x screen (Siteplane's retina edge). */
+@media (resolution >= 2dppx) {
+  :root {
+    --hairline: 0.5px;
+  }
+}
+
+.dark {
+    /* Text steps, contrast on background / card / muted: foreground 16.1 /
+       14.6 / 12.3, subtle 11.3 / 10.3 / 8.7, muted 7.6 / 6.9 / 5.8. */
+    --background: oklch(0.145 0.004 60);
+    --foreground: oklch(0.93 0.004 75);
+    --subtle-foreground: oklch(0.82 0.006 70);
+    --card: oklch(0.205 0.004 60);
+    --card-foreground: oklch(0.93 0.004 75);
+    --popover: oklch(0.205 0.004 60);
+    --popover-foreground: oklch(0.93 0.004 75);
+    --primary: oklch(0.705 0.213 47.604);
+    --primary-foreground: oklch(0.98 0.016 73.684);
+    --secondary: oklch(0.269 0.005 60);
+    --secondary-foreground: oklch(0.93 0.004 75);
+    --muted: oklch(0.269 0.005 60);
+    --muted-foreground: oklch(0.708 0.008 65);
+    --accent: oklch(0.269 0.005 60);
+    --accent-foreground: oklch(0.93 0.004 75);
+    --destructive: oklch(0.704 0.191 22.216);
+    --success: oklch(0.845 0.143 164.978);
+    --success-foreground: oklch(0.18 0.02 60);
+    --warning: oklch(0.879 0.169 91.605);
+    --warning-foreground: oklch(0.18 0.02 60);
+    --info: oklch(0.828 0.111 230.318);
+    --info-foreground: oklch(0.18 0.02 60);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    /* = --primary; 5.2:1 on muted, 6.9:1 on the background. */
+    --ring: oklch(0.705 0.213 47.604);
+    --chart-1: oklch(0.837 0.128 66.29);
+    --chart-2: oklch(0.705 0.213 47.604);
+    --chart-3: oklch(0.646 0.222 41.116);
+    --chart-4: oklch(0.553 0.195 38.402);
+    --chart-5: oklch(0.47 0.157 37.304);
+    --sidebar: oklch(0.21 0.005 60);
+    --sidebar-foreground: oklch(0.93 0.004 75);
+    --sidebar-primary: oklch(0.705 0.213 47.604);
+    --sidebar-primary-foreground: oklch(0.98 0.016 73.684);
+    --sidebar-accent: oklch(0.269 0.005 60);
+    --sidebar-accent-foreground: oklch(0.93 0.004 75);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+
+
+    /* Dark lifts with edges, not shadows: white rims, no light lines,
+       deeper drops. */
+    --edge: oklch(1 0 0 / 12%);
+    --overlay: oklch(0 0 0 / 60%);
+    --shimmer: oklch(1 0 0 / 4%);
+    --field-fill: linear-gradient(oklch(1 0 0 / 3%), oklch(1 0 0 / 3%));
+    --field-fill-soft: linear-gradient(oklch(1 0 0 / 5%), oklch(1 0 0 / 5%));
+    --field-rim: oklch(1 0 0 / 12%);
+    --field-depth: inset 0 1px 0 oklch(1 0 0 / 8%), inset 0 -1px 0 oklch(0 0 0 / 8%), 0 1px 0 oklch(0 0 0 / 12%);
+    --control-shadow: inset 0 0 0 var(--hairline) oklch(1 0 0 / 12%), 0 2px 2px -1px oklch(0 0 0 / 12%), 0 4px 4px -2px oklch(0 0 0 / 12%);
+    --floating-md:
+      0 0 0 var(--hairline) oklch(55% 0.002 107 / 36%),
+      0 0 0 var(--hairline) var(--popover),
+      0 0 0 calc(var(--hairline) * 2) oklch(0% 0 0 / 28%),
+      0 0 24px 6px oklch(0% 0 0 / 12%), 0 2px 1px oklch(0% 0 0 / 12%),
+      0 2px 1px -0.5px oklch(0% 0 0 / 12%), 0 4px 3px -1.5px oklch(0% 0 0 / 12%),
+      0 7px 6px -3px oklch(0% 0 0 / 12%), 0 13px 12px -6px oklch(0% 0 0 / 12%),
+      0 25px 24px -12px oklch(0% 0 0 / 12%), 0 49px 48px -24px oklch(0% 0 0 / 12%);
+    --floating-lg:
+      0 0 0 var(--hairline) oklch(55% 0.002 107 / 36%),
+      0 0 0 var(--hairline) var(--popover),
+      0 0 0 calc(var(--hairline) * 2) oklch(0% 0 0 / 28%),
+      0 0 32px 8px oklch(0% 0 0 / 12%), 0 2px 1px oklch(0% 0 0 / 12%),
+      0 2px 1px -0.5px oklch(0% 0 0 / 12%), 0 4px 3px -1.5px oklch(0% 0 0 / 12%),
+      0 7px 6px -3px oklch(0% 0 0 / 12%), 0 13px 12px -6px oklch(0% 0 0 / 12%),
+      0 25px 24px -12px oklch(0% 0 0 / 12%), 0 49px 48px -24px oklch(0% 0 0 / 12%);
+    --track-fill: oklch(1 0 0 / 5%);
+    --track-shadow: inset 0 0 0 0.5px oklch(1 0 0 / 12%), inset 0 2px 2px -1px oklch(0 0 0 / 12%);
+    --selection-shadow: inset 0 0 0 0.5px oklch(1 0 0 / 8%), 0 1px 2px oklch(0 0 0 / 24%);
+}
+
+@theme inline {
+    --font-sans: 'Geist Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-subtle-foreground: var(--subtle-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-overlay: var(--overlay);
+    --color-edge: var(--edge);
+    /* Radius scale (all derived from --radius, except chip):
+         chip = 4px, the event chips and Gantt bars, legend samples and the
+                small icon tiles beside them (was the bare `rounded`, which is
+                off the scale; use rounded-chip so the step has a name)
+         sm   = ChipBadge stamps, kbd, SegmentedControl options
+         md   = inputs, buttons, small cards, and every row inside a
+                popover, menu or picker (container lg minus its p-1)
+         lg   = cards, popovers, menus
+         xl   = dialogs and large panels
+         full = swatches and avatars only; Badges and Tags are rounded-md
+                since round 14 (Siteplane's 6px chip), not pills
+       2xl+ are for hero tiles only. Arbitrary rounded-[..] is reserved for
+       sub-step details (2-3px swatch corners, calc() relatives inside
+       primitives). */
+    --radius-chip: 0.25rem;
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  /* With a mouse plugged in, macOS draws scroll bars that are always there and take room. Thin and in the
+     page's own colours, they stop looking like a foreign strip down the side of every panel. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--foreground) 20%, transparent) transparent;
+    }
+  /* A grid that is given no columns has one column, and by the CSS rules that column is as wide as its widest
+     child wants to be: a text field, a chart or a long button label then pushes the content out past the grid's
+     right edge, over the padding of the card it sits in. One column that takes the grid's width and no more is
+     what every such grid here means. Any grid-cols-* class still wins over this. */
+  .grid:not(.grid-flow-col) {
+    grid-template-columns: minmax(0, 1fr);
+    }
+  html {
+    @apply font-sans;
+    font-variant-numeric: tabular-nums;
+    /* macOS otherwise smooths with the system setting, which draws Geist
+       heavier than it is (Siteplane's base.css). */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    }
+  /* The app scrolls inside its pages, never the document: a pull past the
+     top of a list must not reload the app (Android's pull-to-refresh) or
+     rubber-band the whole shell, header included (iOS). */
+  html,
+  body {
+    overscroll-behavior-y: none;
+    }
+  /* A page's own scroller (PageFrame marks it; the router restores its
+     position on Back) keeps its overscroll to itself. */
+  [data-scroll-restoration-id="page-body"] {
+    overscroll-behavior-y: contain;
+    }
+  /* Screen-reader-only text is absolutely positioned but sets no offsets, so
+     it sits where it would have flowed. Inside a truncated line that is past
+     the visible end, and when the truncating box isn't positioned it escapes
+     the clip and makes the nearest scroller (a table, a page) scroll
+     sideways for a pixel or two. Pinned to its containing block's corner it
+     can never stick out; screen readers don't read positions. */
+  .sr-only {
+    top: 0;
+    inset-inline-start: 0;
+    }
+}
+
+/* Reduced motion: Base UI popups animate through [data-starting-style] /
+   [data-ending-style] transitions and tw-animate-css keyframes on
+   [data-open]/[data-closed]. Near-zero rather than none, so Base UI still sees
+   the transition/animation finish and unmounts on time. Motion (JS) animations
+   are handled by <MotionConfig reducedMotion="user"> in main.tsx. */
+@media (prefers-reduced-motion: reduce) {
+  [data-starting-style],
+  [data-ending-style],
+  [data-open],
+  [data-closed] {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* ───────── Tread additions (not in VybookujTo) ───────── */
+@theme {
+  /* Two more type roles: the Today number and a live number in a card. */
+  --text-hero: 5rem;
+  --text-hero--line-height: 1;
+  --text-hero--font-weight: 600;
+  --text-hero--letter-spacing: -0.045em;
+  --text-stat: 2rem;
+  --text-stat--line-height: 1.125;
+  --text-stat--font-weight: 600;
+  --text-stat--letter-spacing: -0.02em;
+}
+
+:root {
+  /* A day's heat, in five steps measured against the goal (components/walk/day-heat.ts): the calendar's heat edge,
+     the year heatmap, the menu bar's week and their legends. More steps always read stronger, in both themes: on
+     light paper an orange that gets deeper, on the dark ground one that gets brighter. A day that reached its goal
+     is the goal green, the one colour that means it. The empty step is a cool grey so it reads as grey on the warm
+     paper. */
+  --heat-0: oklch(0.5 0.02 250 / 6%);
+  --heat-1: color-mix(in oklab, var(--chart-1) 35%, var(--card));
+  --heat-2: color-mix(in oklab, var(--chart-1) 80%, var(--card));
+  --heat-3: var(--chart-3);
+  --heat-4: var(--goal);
+  /* Green means one thing only: the day's goal is reached. */
+  --goal: var(--success);
+  --ring-track: oklch(0 0 0 / 6%);
+  /* Where steps came from. Both walking sources stay in the orange family (they are both activity): the
+     treadmill deep, the phone light. Manual entries are neutral. */
+  --source-treadmill: var(--chart-3);
+  --source-phone: var(--chart-1);
+  --source-manual: oklch(0.6 0.01 60);
+  /* The window's traffic lights (desktop shell only) sit in the sidebar's top strip. */
+  --traffic-gap: 0.75rem;
+}
+.dark {
+  --heat-0: oklch(1 0 0 / 5%);
+  --heat-1: color-mix(in oklab, var(--chart-5) 50%, var(--card));
+  --heat-2: color-mix(in oklab, var(--chart-3) 75%, var(--card));
+  --heat-3: var(--chart-2);
+  --heat-4: var(--goal);
+  --ring-track: oklch(1 0 0 / 8%);
+  --source-treadmill: var(--chart-2);
+  --source-phone: var(--chart-1);
+  --source-manual: oklch(0.55 0.01 60);
+}
+@theme inline {
+  --color-heat-0: var(--heat-0);
+  --color-heat-1: var(--heat-1);
+  --color-heat-2: var(--heat-2);
+  --color-heat-3: var(--heat-3);
+  --color-heat-4: var(--heat-4);
+  --color-goal: var(--goal);
+  --color-ring-track: var(--ring-track);
+  --color-source-treadmill: var(--source-treadmill);
+  --color-source-phone: var(--source-phone);
+  --color-source-manual: var(--source-manual);
+}
+
+/* The running belt: diagonal stripes that travel. One loop is one stripe period (20px across, 28.284px along x),
+   and --belt-period follows the speed, so a faster belt looks faster. Quiet (5%): it is texture, not a signal. */
+@keyframes belt-run {
+  to { background-position: 28.284px 0; }
+}
+@utility belt-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 10px,
+    color-mix(in oklab, currentColor 5.5%, transparent) 10px 20px
+  );
+  animation: belt-run var(--belt-period, 1.2s) linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* The desktop window (?shell=desktop): no native title bar, the page fills the window. The sidebar's top strip
+   keeps room for the traffic lights, except in full screen where macOS hides them. Chrome behaves like an app:
+   no text selection (content that is worth copying opts back in with select-text), the default cursor, and no
+   rubber-banding of the whole window. */
+html.desktop-shell {
+  --traffic-gap: 52px;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html.desktop-shell.fullscreen {
+  --traffic-gap: 0.75rem;
+}
+html,
+body {
+  overscroll-behavior: none;
+}
+
+/* The menu bar popover (?view=mini): the native popover draws the material, so the page is see-through. */
+html.mini-view,
+html.mini-view body {
+  background: transparent;
+  overflow: hidden;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* A view arriving: a short rise and fade (VybookujTo's animated page, quieter). */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(6px); }
+}
+.page-enter {
+  animation: page-enter 220ms cubic-bezier(.32,.72,0,1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter { animation: none; }
+}
